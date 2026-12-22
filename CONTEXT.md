@@ -96,3 +96,11 @@
 - 成片：`video/knight_red_dragon_bailian_v2_legionnaire.mp4`（39.27s，56.6MB，1280×720，音频均值 -16.2dB 峰值 -4.0dB）
 - 署名（CC-BY 4.0 必填）：`'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au`
 - 抖音文案：`docs/DOUYIN_POST.md`（标题、描述 A/B/C、置顶评论、话题标签、AI 生成标识、肖像隐私、合集规划）
+
+
+## 抖音 9:16 竖版高燃快切（2026-12-22 22:00）
+
+- `code/make_vertical_fastcut.py`：从 `video/bailian_v3d/shot01~08.mp4` 取 14 段精选镜头（每段 0.8–1.4s，按主体选裁切中心 cx 520–640，crop 405×720 → 1080×1920 lanczos，30fps），最后一段定格 0.7s 淡出，总长 14.94s
+- 叠加文字（Pillow 生成 PNG，ffmpeg overlay，msyhbd.ttc/msyh.ttc）：片头「宝宝骑士 VS 西方红龙 / 四回合·权游风写实短片」（0.08–2.35s）、常驻「AI 生成」角标、片尾「宝宝骑士与西方红龙」+ BGM CC-BY 署名 + 「画面由 AI 生成·剧本分镜原创」（11.6s–结尾）
+- BGM：Legionnaire 161.9s 起 14.94s（高潮+收尾），淡入 0.35s / 淡出 1.5s / loudnorm -14 LUFS / 44.1kHz；实测平均 -16.6dB 峰值 -5.5dB
+- 输出：`video/knight_red_dragon_douyin_vertical_15s.mp4`（1080×1920，30fps，14.94s，16.9MB）；抽帧拼图 `video/vertical/check/vertical_sheet.jpg`

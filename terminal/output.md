@@ -88,3 +88,10 @@
 - 成片：`video/knight_red_dragon_bailian_v2_legionnaire.mp4`（39.27s，原声 0.15 + BGM）
 - 署名：`'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au`
 - 抖音标题/文案/标签/AI 标识/合规：`docs/DOUYIN_POST.md`
+
+## 2026-12-22 22:00 — 抖音 9:16 竖版高燃快切
+
+- 成片：`video/knight_red_dragon_douyin_vertical_15s.mp4`（1080×1920，14.94s，16.9MB）
+- 14 段快切（0.8–1.4s/段，按主体裁切）+ 片头标题 + 常驻「AI 生成」角标 + 片尾署名（CC-BY）
+- BGM：Legionnaire 161.9s 起 14.94s（高潮+收尾），-14 LUFS
+- 脚本：`code/make_vertical_fastcut.py`

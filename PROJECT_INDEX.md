@@ -44,7 +44,8 @@
 | `docs/BGM_RECOMMENDATIONS.md` | **背景音乐推荐**：按镜头的配乐提示表 + 免版权曲目（Scott Buckley / Kevin MacLeod 等）+ AI 生成配乐提示词 + 换 BGM 方法 |
 | `code/gen_bailian_videos.sh` | 百炼 `bl video ref`（wan3.0-video）按分镜 + 三视图生成 8 个视频片段（+09 道具空镜） |
 | `code/make_bgm_placeholder.py` | 合成 39s 原创占位 BGM（无版权风险，镜07 留白+剑鸣）→ `video/bgm_placeholder.wav` |
-| `code/assemble_bailian_video.py` | 拼接 8 片段 + 混入 BGM → `video/knight_red_dragon_bailian_v2.mp4` |
+| `code/assemble_bailian_video.py` | 拼接 8 片段 + 混入 BGM → `video/knight_red_dragon_bailian_v2.mp4`（`--bgm`/`--orig-gain`/`--out`） |
+| `code/make_vertical_fastcut.py` | **抖音 9:16 竖版高燃快切**：14 段裁切快切 + 标题/片尾/AI 生成角标（Pillow）+ Legionnaire 高潮收尾 BGM → `video/knight_red_dragon_douyin_vertical_15s.mp4` |
 | `code/gen_storyboard_v2_images.sh` | v2 初版概念图脚本（9 张，00/02 用 1 张宝宝照片图生图；已由 v2c 取代） |
 | `code/gen_storyboard_v2b_edits.sh` | v2b：3 张宝宝照片多图参考 → 定妆照 `00_knight_portrait.png` + 脸部特写 `02_knight_face_closeup.png` |
 | `code/gen_storyboard_v2c_turnaround.sh` | v2c 第 1 步：3 张照片 → 写实角色定妆三视图 `00_knight_turnaround.png`（正/侧/背） |
@@ -65,7 +66,7 @@
 | `image/storyboard/web/*.jpg` | 网页用缩略图（8 张） |
 | `image/storyboard/review.html` | 分镜审核页（本地可直接浏览器打开） |
 | `image/storyboard/review_screenshot.png` / `review_mobile.png` | 审核页整页长图 / 移动端首屏截图 |
-| `video/` | 视频输出目录：`knight_red_dragon_bailian_v2_legionnaire.mp4`（**写实成片 39s，BGM=Scott Buckley《Legionnaire》高潮段**）、`knight_red_dragon_bailian_v2.mp4`（占位 BGM 版）、`bgm_legionnaire_climax.wav`、`bailian_v3d/shot01~08.mp4` 原始片段、`bgm_placeholder.wav`、`preview_knight_and_red_dragon_v2.mp4`（Blender previz） |
+| `video/` | 视频输出目录：`knight_red_dragon_douyin_vertical_15s.mp4`（**9:16 竖版高燃快切 14.94s**）、`knight_red_dragon_bailian_v2_legionnaire.mp4`（**写实成片 39s，BGM=Scott Buckley《Legionnaire》高潮段**）、`knight_red_dragon_bailian_v2.mp4`（占位 BGM 版）、`bgm_legionnaire_climax.wav`、`bailian_v3d/shot01~08.mp4` 原始片段、`bgm_placeholder.wav`、`preview_knight_and_red_dragon_v2.mp4`（Blender previz） |
 | `image/keyframes/` | Blender 3D 关键帧静帧（`v2_shot01_f030.png` … `v2_shot08_f905.png`） |
 | `data/knight_red_dragon_v2.blend` | Blender 5.3.1 生成的 v2 工程（骑士+红龙 3D 模型与动画） |
 | `CLAUDE.md` | 项目专用规则 |

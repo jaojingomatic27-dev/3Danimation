@@ -1,5 +1,22 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 22:00] v20261222-22 抖音 9:16 竖版高燃快切（14.94s）
+
+- **输入命令**: "9:16 竖版高燃快切"
+- **PROJECT_INDEX 变更**: 新增 `code/make_vertical_fastcut.py` 与竖版成片说明
+- **关键发现**:
+  1. 14 段快切（shot01×2 / 02×2 / 03 / 04×2 / 05 / 06×2 / 07×2 / 08×2，每段 0.8–1.4s），逐段按主体位置设置裁切中心 crop 405×720 → 1080×1920（lanczos），末段定格 0.7s 淡出
+  2. Pillow + msyhbd.ttc 生成三层文字叠层：片头标题「宝宝骑士 VS 西方红龙 / 四回合·权游风写实短片」、常驻「AI 生成」合规角标、片尾「宝宝骑士与西方红龙」+ Scott Buckley CC-BY 署名 + 「画面由 AI 生成·剧本分镜原创」；修正片尾标题与 AI 角标重叠（片尾上移到 y=1300）
+  3. BGM 取 Legionnaire 161.9s 起 14.94s（高潮+收尾），淡入 0.35s / 淡出 1.5s / loudnorm -14 LUFS；音频 44.1kHz 立体声（修正首次输出 96kHz）
+  4. 成片 `video/knight_red_dragon_douyin_vertical_15s.mp4`：1080×1920 30fps 14.94s 16.9MB，音频均值 -16.6dB 峰值 -5.5dB；抽帧拼图验证 14 段画面与文字
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/make_vertical_fastcut.py` | 竖版高燃快切生成脚本 |
+  | `docs/DOUYIN_POST.md` | 合集第 2 集条目更新为竖版成片 |
+  | `video/knight_red_dragon_douyin_vertical_15s.mp4`（本地 gitignore） | 竖版成片 |
+  | `video/vertical/check/vertical_sheet.jpg`（本地 gitignore） | 抽帧拼图校验 |
+
 ## [2026-12-22 21:55] v20261222-21e Legionnaire 高潮段 BGM 成片 + 抖音发布文案
 
 - **输入命令**: "用Scott Buckley《Legionnaire 的高潮部分做背景音乐 我如果要发到抖音 需要起什么名字 还需要加什么文字说明"

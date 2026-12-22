@@ -103,6 +103,6 @@ BGM：'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.
 
 - 合集名：**《宝宝骑士与西方红龙》**
 - 第 1 集：正片 39s（四回合完整版）
-- 第 2 集：15s 高燃预告（镜 01 → 04 → 06 → 07 快切）
+- 第 2 集：15s 竖屏高燃快切 —— `video/knight_red_dragon_douyin_vertical_15s.mp4`（1080×1920 9:16，14.94s，14 段快切 + 片头/片尾字 + AI 生成角标 + Legionnaire 高潮收尾段；发布文案：`标题：四回合，十五秒，一剑封喉。` 其余标签与署名同上）
 - 第 3 集：幕后花絮（三视图设定 + 分镜概念图 vs 成片对比，很适合做「AI 怎么做」类内容）
 - 合集简介：`AI 写实短片｜权游风｜四回合打龙｜BGM: Scott Buckley - Legionnaire (CC-BY 4.0)`
