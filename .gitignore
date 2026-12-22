@@ -17,3 +17,6 @@ image/storyboard_v2/
 video/*.mp4
 video/_*.log
 image/keyframes/_*.log
+
+video/*.wav
+video/bailian_v3d/

@@ -74,3 +74,10 @@
 - 长剑三视图 `10_sword_turnaround.png`、塔盾三视图 `11_shield_turnaround.png`（参考角色三视图，盾面金色飞马）
 - 审核页新增「写实 3D 建模素材 · 三视图」板块
 - 写实 3D 指南：`docs/REALISTIC_3D_PIPELINE.md`（A 多视图图生3D→Blender绑定→Cycles；B Blender 内精修；C 手工雕刻/照片建模）
+
+## 2026-12-22 21:40 — 百炼 wan3.0-video 写实成片 + 背景音乐推荐
+
+- 参考图：骑士三视图 / 红龙三视图 / 塔盾三视图（Image 1/2/3）+ 分镜提示词，`bl video ref --model wan3.0-video` 生成 8 镜写实片段（1280×720，4+3+5+7+4+6+5+5s ≈ 39s）
+- 成片：`video/knight_red_dragon_bailian_v2.mp4`（39.27s，含占位 BGM `video/bgm_placeholder.wav`）
+- 原始片段：`video/bailian_v3d/shot01~08.mp4`；抽帧拼图 `video/bailian_v3d/check/final_sheet.jpg`
+- BGM 推荐：`docs/BGM_RECOMMENDATIONS.md`（Cue Sheet + 免版权曲目 Scott Buckley / Kevin MacLeod 等 + AI 配乐提示词 + 换 BGM 命令）

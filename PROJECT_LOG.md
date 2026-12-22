@@ -1,5 +1,27 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 21:40] v20261222-21d 百炼 wan3.0-video 生成写实 8 镜成片 + 占位 BGM + 背景音乐推荐
+
+- **输入命令**: "根据分镜 脚本 和三视图用百炼模型生成视频 并推荐背景音乐"
+- **PROJECT_INDEX 变更**: 新增 `docs/BGM_RECOMMENDATIONS.md`、`code/gen_bailian_videos.sh`、`code/make_bgm_placeholder.py`、`code/assemble_bailian_video.py` 及百炼成片说明
+- **关键发现**:
+  1. 用 `bl video ref --model wan3.0-video`（多主体参考图生视频）以三视图为参考（Image 1 骑士 / Image 2 红龙 / Image 3 塔盾）+ 分镜提示词生成 8 个写实片段，每段约 1.5–3 分钟，1280×720 30fps；效果高度写实（宝宝脸、飞马盾徽、四回合动作均还原）
+  2. 并发 4 路提交加快速度；shot08 首次提交失败（无错误信息，疑似瞬时/内容审核），原提示词重试一次成功；被停止的并发链可能覆盖同名文件（shot04 被另一路重新生成，已抽帧确认新版有效）
+  3. 占位 BGM：numpy 合成的原创 39.3s 暗黑奇幻配乐（D 小调 104BPM：低音 drone、镜02 心跳、镜03–06 弦乐 ostinato + 太鼓、火焰噼啪、起飞呼啸、镜06 合唱和声、镜07 按脚本 0.45s 留白→剑鸣→命中重击、镜08 弦乐渐弱）
+  4. ffmpeg 使用已安装的 `imageio_ffmpeg` 内置二进制（无需另装）；`assemble_bailian_video.py` concat + amix（原声 0.40 + BGM）→ `video/knight_red_dragon_bailian_v2.mp4`（39.27s，56.6MB，音频均值 −15.5dB 峰值 0dB）
+  5. BGM 推荐写入 `docs/BGM_RECOMMENDATIONS.md`：按镜头 Cue Sheet + 免版权曲目（Scott Buckley CC-BY、Kevin MacLeod/Incompetech、YouTube Audio Library、Pixabay 等）+ 风格参考（Ramin Djawadi、Two Steps From Hell，仅参考不嵌入）+ AI 配乐提示词 + SFX 关键词
+  6. 8 镜成片抽帧拼图 `video/bailian_v3d/check/final_sheet.jpg` 验证画面连贯
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/gen_bailian_videos.sh` | 百炼 wan3.0-video 8 镜（+09 备用）生成脚本 |
+  | `code/make_bgm_placeholder.py` | 原创占位 BGM 合成脚本 |
+  | `code/assemble_bailian_video.py` | 拼接 + 混音成片脚本（`--bgm` 可替换音乐） |
+  | `docs/BGM_RECOMMENDATIONS.md` | 背景音乐推荐文档 |
+  | `video/bailian_v3d/shot01~08.mp4`（本地） | 百炼原始片段 |
+  | `video/bgm_placeholder.wav`（本地） | 占位 BGM |
+  | `video/knight_red_dragon_bailian_v2.mp4`（本地） | **写实成片 39.27s（含 BGM）** |
+
 ## [2026-12-22 21:18] v20261222-21c 修正长剑三视图（右侧特写误生成双头剑柄）
 
 - **输入命令**: "剑的三视图有问题"

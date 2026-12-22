@@ -75,3 +75,14 @@
 - 写实 3D 路线文档：`docs/REALISTIC_3D_PIPELINE.md`（路线 A：多视图图生3D + Blender 整理 + Cycles；路线 B：Blender 内精修现有程序化模型；路线 C：手工雕刻/照片建模）
 - 硬件：RTX 2070 Max-Q 8GB、16GB 内存、1.5TB 磁盘；Blender 5.3.1 已装
 - 等待用户选择路线（A 云服务需用户导出 FBX/GLB 或 API Key；A 本地开源可由我尝试安装 Hunyuan3D/TRELLIS；B 我可直接在 .blend 上做）
+
+
+## 百炼写实视频成片 + BGM（2026-12-22 21:40）
+
+- 用 `bl video ref --model wan3.0-video`（reference-to-video 多主体参考）按分镜 + 三视图生成写实视频：Image 1 = `00_knight_turnaround.png`（骑士）、Image 2 = `09_dragon_turnaround.png`（红龙）、Image 3 = `11_shield_turnaround.png`（塔盾）
+- 8 个片段在 `video/bailian_v3d/shot01~08.mp4`（1280×720 30fps h264+aac，时长 4.04/3.02/5.04/7.04/4.04/6.04/5.04/5.04s，共 39.3s）；shot08 首次失败后重试成功；脚本 `code/gen_bailian_videos.sh`（含 09 道具空镜备用，未生成）
+- 写实效果极佳（宝宝脸写实还原、飞马盾徽、四回合打斗、360° 环绕、空中瀑布烈焰、跃起劈砍、红龙飞向群山）
+- 占位 BGM：`code/make_bgm_placeholder.py` 合成 `video/bgm_placeholder.wav`（原创无版权，低音 drone + 心跳 + 弦乐 ostinato + 太鼓 + 火焰噼啪 + 呼啸 + 高潮合唱 + 镜07 留白 0.45s→剑鸣→重击 + 渐弱收尾）
+- 成片：`video/knight_red_dragon_bailian_v2.mp4`（39.27s，56.6MB，1280×720，混入 BGM 与原声 0.40）；`code/assemble_bailian_video.py` 支持 `--bgm <mp3>` 换音乐
+- BGM 推荐文档：`docs/BGM_RECOMMENDATIONS.md`（Cue Sheet + Scott Buckley/Kevin MacLeod/YouTube Audio Library 等免版权曲目 + AI 音乐提示词 + SFX 建议）
+- `video/bailian_v3d/`、`video/*.wav`、`video/*.mp4` 已 gitignore
