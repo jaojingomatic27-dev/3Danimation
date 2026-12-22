@@ -1,0 +1,491 @@
+<title>红龙骑士分镜审核</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="《骑士与西方红龙》30 秒 3D 动画的分镜审核页：7 个镜头的概念图、景别运镜、相机关键点、焦距、材质与灯光方案。用于审核 Q 版宝宝脸小骑士与西方红龙的造型、构图和镜头设计，通过后再用 Blender 后台渲染。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+/* 设计计划
+   色彩：火山夜黑基底 + 熔岩余烬橙作为唯一强调色，冷蓝只用于“龙息前”的冷调提示
+   字体：Noto Serif SC 做标题（史诗感）、Noto Sans SC 做正文、JetBrains Mono 做时间码/坐标/参数、Cinzel 做英文装饰词
+   布局：电影分镜审片单 —— 顶部片头信息条 + 比例时间轴 + 逐镜大图卡片（左图右参数），移动端单列 */
+:root {
+  color-scheme: dark;
+  --bg: #0c0908;
+  --bg-deep: #070505;
+  --panel: #17110e;
+  --panel-2: #201712;
+  --line: #35271f;
+  --line-soft: #271d17;
+  --fg: #f3e9dd;
+  --muted: #a39388;
+  --faint: #7a6c63;
+  --accent: #ff6b1f;
+  --accent-soft: #ffb347;
+  --ember-dim: #8a3414;
+  --cool: #7fa6d9;
+  --ok: #9bd17a;
+  --font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --font-latin: "Cinzel", Georgia, serif;
+  --radius: 10px;
+  --maxw: 1120px;
+}
+* { box-sizing: border-box; }
+:root { font-size: 16px; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 520px at 12% -8%, rgba(255, 107, 31, 0.10), transparent 60%),
+    radial-gradient(900px 480px at 92% 4%, rgba(127, 166, 217, 0.06), transparent 62%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 4rem;
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; }
+img { max-width: 100%; display: block; }
+a { color: var(--accent-soft); }
+code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- 片头 ---------- */
+.hero { padding-block: 3.2rem 2rem; display: grid; gap: 1.1rem; }
+.kicker {
+  font-family: var(--font-latin); font-size: 0.78rem; letter-spacing: 0.32em;
+  color: var(--accent); text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.18; letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { margin: 0; max-width: 44em; color: var(--muted); font-size: 1.02rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.28rem 0.72rem; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(23, 17, 14, 0.72); font-size: 0.82rem; color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.chip small { color: var(--faint); font-size: 0.72rem; letter-spacing: 0.04em; }
+.chip.status { border-color: var(--accent); color: var(--accent-soft); }
+.chip.status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+/* ---------- 时间轴 ---------- */
+.timeline-block { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding-block: 1.1rem; }
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+.tl-head span { font-size: 0.78rem; letter-spacing: 0.16em; color: var(--muted); }
+.tl-head .mono { font-size: 0.78rem; color: var(--faint); }
+.timeline { display: flex; gap: 4px; }
+.tl-seg {
+  min-width: 0; text-decoration: none; color: var(--fg);
+  border-radius: 6px; padding: 0.5rem 0.35rem 0.45rem; text-align: center;
+  border: 1px solid rgba(255, 179, 71, 0.14);
+  background: linear-gradient(180deg, rgba(255, 107, 31, calc(0.10 + var(--heat) * 0.16)), rgba(138, 52, 20, 0.10));
+  transition: border-color 0.15s, transform 0.15s;
+}
+.tl-seg:hover, .tl-seg:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+.tl-seg b { display: block; font-family: var(--font-mono); font-size: 0.86rem; color: var(--accent-soft); }
+.tl-seg span { display: block; font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-seg i { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; color: var(--faint); }
+
+/* ---------- 章节标题 ---------- */
+.section { margin-top: 3.2rem; display: grid; gap: 1.1rem; }
+.sec-head { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.sec-head .no { font-family: var(--font-mono); color: var(--accent); font-size: 0.82rem; letter-spacing: 0.08em; }
+.sec-head h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 1.75rem); letter-spacing: 0.03em; }
+.sec-head .hint { color: var(--faint); font-size: 0.84rem; }
+
+/* ---------- 角色设定 ---------- */
+.design-card {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 0;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: var(--panel);
+}
+.design-card figure { margin: 0; background: #fff; }
+.design-card figure img { width: 100%; height: 100%; object-fit: cover; }
+.design-info { padding: 1.3rem 1.4rem; display: grid; gap: 0.75rem; align-content: start; }
+.design-info h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; color: var(--accent-soft); }
+.design-info ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem; display: grid; gap: 0.3rem; }
+.design-info li::marker { color: var(--accent); }
+.design-info .note { font-size: 0.8rem; color: var(--faint); border-top: 1px solid var(--line-soft); padding-top: 0.7rem; }
+
+/* ---------- 镜头卡片 ---------- */
+.shot {
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: var(--panel); scroll-margin-top: 1rem;
+}
+.shot-media { position: relative; background: #000; }
+.shot-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.shot-tag {
+  position: absolute; top: 0.8rem; left: 0.8rem;
+  font-family: var(--font-mono); font-size: 0.78rem; padding: 0.22rem 0.6rem;
+  border-radius: 6px; background: rgba(7, 5, 5, 0.78); color: var(--accent-soft);
+  border: 1px solid rgba(255, 107, 31, 0.35); backdrop-filter: blur(4px);
+}
+.shot-body { display: grid; grid-template-columns: 1.05fr 1fr; }
+.shot-text { padding: 1.25rem 1.4rem; display: grid; gap: 0.65rem; align-content: start; min-width: 0; }
+.shot-title { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.shot-title h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.02em; }
+.shot-title .zh { color: var(--muted); font-size: 0.84rem; }
+.shot-desc { margin: 0; font-size: 0.95rem; color: var(--fg); }
+.audio-line { font-size: 0.82rem; color: var(--faint); display: flex; gap: 0.45rem; align-items: baseline; }
+.audio-line b { color: var(--muted); font-weight: 500; letter-spacing: 0.06em; font-size: 0.74rem; }
+
+.specs { border-left: 1px solid var(--line-soft); background: var(--panel-2); padding: 1.1rem 1.25rem; display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
+.spec { display: grid; gap: 0.18rem; min-width: 0; }
+.spec dt { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; }
+.spec dd { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
+.spec dd .mono { color: var(--fg); font-size: 0.79rem; }
+.spec dd b { color: var(--fg); font-weight: 500; }
+.spec-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+.spec-pill {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.76rem;
+  padding: 0.14rem 0.5rem; border-radius: 5px; margin: 0 0.3rem 0.25rem 0;
+  background: rgba(255, 107, 31, 0.10); border: 1px solid rgba(255, 107, 31, 0.22); color: var(--accent-soft);
+}
+.spec-pill.cool { background: rgba(127, 166, 217, 0.10); border-color: rgba(127, 166, 217, 0.25); color: var(--cool); }
+
+/* ---------- 表格 ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); min-width: 0; max-width: 100%; }
+.section, .shot, .card, .two-col > *, .design-card > * { min-width: 0; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.84rem; }
+th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.1em; background: rgba(32, 23, 18, 0.6); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.mono { font-size: 0.78rem; color: var(--fg); white-space: nowrap; }
+td .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.4rem; vertical-align: -1px; border: 1px solid rgba(255,255,255,0.15); }
+
+/* ---------- 审核清单 / 步骤 ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 1.2rem 1.35rem; min-width: 0; }
+.card h3 { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--accent-soft); letter-spacing: 0.03em; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.checklist li { display: grid; grid-template-columns: 18px 1fr; gap: 0.6rem; font-size: 0.88rem; color: var(--fg); }
+.checklist .box { width: 15px; height: 15px; margin-top: 0.3rem; border: 1.5px solid var(--accent); border-radius: 3px; }
+.checklist small { display: block; color: var(--faint); font-size: 0.78rem; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 0.65rem; font-size: 0.88rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 24px 1fr; gap: 0.55rem; color: var(--muted); min-width: 0; }
+.steps li > div { min-width: 0; }
+.steps li::before {
+  content: counter(step); font-family: var(--font-mono); font-size: 0.74rem;
+  width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--ember-dim); color: var(--accent-soft); margin-top: 0.1rem;
+}
+.steps b { color: var(--fg); font-weight: 500; }
+pre {
+  margin: 0.2rem 0 0; padding: 0.7rem 0.8rem; background: var(--bg-deep);
+  border: 1px solid var(--line); border-radius: 8px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.6; color: #e8d9c6;
+}
+pre .c { color: var(--faint); }
+
+footer.foot { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: 0.8rem; display: grid; gap: 0.35rem; }
+
+@media (max-width: 860px) {
+  .design-card { grid-template-columns: 1fr; }
+  .shot-body { grid-template-columns: 1fr; }
+  .specs { border-left: none; border-top: 1px solid var(--line-soft); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .hero { padding-block: 2.2rem 1.6rem; }
+  .tl-seg i { display: none; }
+  .tl-seg span { font-size: 0.6rem; }
+  .tl-seg b { font-size: 0.78rem; }
+  .shot-text, .specs { padding: 1rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-seg { transition: none; }
+}
+</style>
+
+<main class="wrap">
+
+  <!-- ============ 片头 ============ -->
+  <header class="hero">
+    <div class="kicker">Storyboard Review · 分镜审核</div>
+    <h1>骑士与<em>西方红龙</em></h1>
+    <p class="lead">改编自 <span class="mono">input/红龙 骑士与西方红龙.txt</span> 的 30 秒遭遇战分镜：Q 版宝宝脸小骑士 × 体型如山的西方红龙，压迫感 → 龙息爆发 → 腾空反击。本页用于审核造型、构图、运镜与材质灯光；通过后安装 Blender 后台无界面渲染输出 mp4。</p>
+    <div class="meta">
+      <span class="chip status"><span class="dot"></span>待审核</span>
+      <span class="chip"><small>时长</small>30.0 s</span>
+      <span class="chip"><small>帧率</small>24 fps</span>
+      <span class="chip"><small>帧数</small>720</span>
+      <span class="chip"><small>分辨率</small>1280×720</span>
+      <span class="chip"><small>镜头</small>7</span>
+      <span class="chip"><small>引擎</small>Blender EEVEE</span>
+      <span class="chip"><small>输出</small>H.264 mp4</span>
+    </div>
+  </header>
+
+  <!-- ============ 时间轴 ============ -->
+  <section class="timeline-block" aria-label="时间轴">
+    <div class="tl-head"><span>时间轴 TIMELINE</span><span class="mono">00:00 — 00:30</span></div>
+    <div class="timeline">
+      <a class="tl-seg" href="#shot01" style="flex:4.0; --heat:0.55"><b>01</b><span>龙爪压顶</span><i>0–4.0s</i></a>
+      <a class="tl-seg" href="#shot02" style="flex:4.0; --heat:0.25"><b>02</b><span>单膝跪地</span><i>4.0–8.0s</i></a>
+      <a class="tl-seg" href="#shot03" style="flex:3.5; --heat:0.70"><b>03</b><span>红龙蓄力</span><i>8.0–11.5s</i></a>
+      <a class="tl-seg" href="#shot04" style="flex:4.5; --heat:1.00"><b>04</b><span>烈焰龙息</span><i>11.5–16.0s</i></a>
+      <a class="tl-seg" href="#shot05" style="flex:4.0; --heat:0.85"><b>05</b><span>掀盾狂奔</span><i>16.0–20.0s</i></a>
+      <a class="tl-seg" href="#shot06" style="flex:6.0; --heat:0.45"><b>06</b><span>踏尾腾空</span><i>20.0–26.0s</i></a>
+      <a class="tl-seg" href="#shot07" style="flex:4.0; --heat:0.95"><b>07</b><span>逆鳞一击</span><i>26.0–30.0s</i></a>
+    </div>
+  </section>
+
+  <!-- ============ 角色设定 ============ -->
+  <section class="section" aria-label="角色设定">
+    <div class="sec-head"><span class="no">A</span><h2>角色设定</h2><span class="hint">概念图：qwen-image-3.0 文生图 · 未上传宝宝原图</span></div>
+    <div class="design-card">
+      <figure><img src="web/00_knight_design.jpg" alt="Q版宝宝脸小骑士三视图设定：银灰金边重装板甲、狮鹫纹章塔盾、长剑、红色披风"></figure>
+      <div class="design-info">
+        <h3>Q 版宝宝脸小骑士</h3>
+        <ul>
+          <li>圆嘟嘟脸颊、红润腮红、黑色短发与刘海、又大又圆的深色眼睛</li>
+          <li>银灰色重装板甲 + 金色镶边，护面掀起露出圆脸</li>
+          <li>左臂塔盾：磨损盾面 + 金色狮鹫纹章；右手长剑</li>
+          <li>身后破旧红色披风；约 3 头身 Q 版比例</li>
+        </ul>
+        <h3>西方红龙</h3>
+        <ul>
+          <li>深红厚重鳞片、米黄色腹甲、橙红透光翼膜</li>
+          <li>灰褐弯角、金色竖瞳、四足黑爪、背棘长尾</li>
+          <li>咽喉与胸腔可蓄力亮起熔岩橙红光芒</li>
+        </ul>
+        <p class="note">Blender 版本为程序化建模的简化 3D 造型（几何体 + 程序化材质），保留上述全部识别特征；更精细的鳞片雕刻 / 面部细节可在审核后继续迭代。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分镜 ============ -->
+  <section class="section" aria-label="分镜">
+    <div class="sec-head"><span class="no">B</span><h2>七镜分镜</h2><span class="hint">景别 · 运镜 · 相机关键点 · 焦距 · 动画与材质</span></div>
+
+    <!-- 01 -->
+    <article class="shot" id="shot01">
+      <div class="shot-media"><img src="web/01_dragon_claw_slam.jpg" alt="镜01 龙爪砸地，碎石飞溅，Q版小骑士举盾站在巨大龙爪前"><span class="shot-tag">SHOT 01 · 0.0–4.0s · 帧 1–96</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>龙爪压顶</h3><span class="zh">特写 → 仰拍广角 · 极速后拉</span></div>
+          <p class="shot-desc">碎石在地面震动跳起。巨龙巨大的爪子重重砸下，遮蔽天空的阴影笼罩住前方的骑士。</p>
+          <div class="audio-line"><b>音效</b>低沉轰鸣 · 大地碎裂 · 沉重喘息</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd>f1–10 特写 <span class="mono">(5.70, 0.95, 0.62) → (5.45, 0.72, 0.55)</span> 看龙爪 <span class="mono">(4.95, 0.90, 0.42)</span>；f10–36 极速后拉至 <span class="mono">(1.60, −4.60, 0.50)</span>；f36–96 滑行至 <span class="mono">(0.75, −6.60, 0.42)</span></dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">50 → 22 → 20mm</span> f14 砸地起震动 0.115 m 指数衰减 + 0.012 m 余震，叠加横滚抖动</dd></div>
+          <div class="spec"><dt>动画</dt><dd>左前爪 f12 抬起 40° → <b>f14 砸地</b> → 回弹；22 块碎石弹起 0.45–1.35 m 落地再小弹跳；9 团烟尘膨胀扩散</dd></div>
+          <div class="spec"><dt>材质 / 灯光</dt><dd><span class="spec-pill">E_VolcanicRock</span><span class="spec-pill">E_LavaGlow ×14</span><span class="spec-pill">E_Dust α0.42</span>冷蓝主光 + 熔岩橙地面反光 + 龙身橙色轮廓光</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="shot" id="shot02">
+      <div class="shot-media"><img src="web/02_knight_kneel.jpg" alt="镜02 Q版宝宝脸小骑士单膝跪地，左手举塔盾，右手反握长剑，背景火山岩遗迹"><span class="shot-tag">SHOT 02 · 4.0–8.0s · 帧 97–192</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>单膝跪地</h3><span class="zh">中景 · 低角度 · 缓慢推镜</span></div>
+          <p class="shot-desc">骑士单膝跪地，左手举起满是划痕的塔盾，右手反握长剑，头盔缝隙中眼神坚定。</p>
+          <div class="audio-line"><b>音效</b>盔甲摩擦的金属脆响 · 呼啸风声</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd><span class="mono">(1.95, −3.05, 0.60) → (1.42, −2.38, 0.66)</span>，目标 <span class="mono">(0.05, 0, 0.98) → (0.02, 0, 1.05)</span></dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">50 → 62mm</span>手持呼吸感 0.007 m，轻微横滚</dd></div>
+          <div class="spec"><dt>动画</dt><dd>根节点下沉 z −0.24、前倾 0.12 rad；右腿后折 1.08 rad 单膝；左臂举盾 <span class="mono">(−0.30, −1.28, 0.16)</span>；右手反握剑 2.72 rad；头微仰 −0.30 rad 直视红龙；每 24 帧一次轻微呼吸/手抖</dd></div>
+          <div class="spec"><dt>材质 / 灯光</dt><dd><span class="spec-pill">K_ArmorSteel M1.0 R0.24</span><span class="spec-pill">K_GoldTrim</span><span class="spec-pill">K_Skin SSS 0.12</span><span class="spec-pill">K_Blush</span><span class="spec-pill">K_EyeDark R0.06</span><span class="spec-pill">K_CapeCrimson</span>暖橙主光 + 冷蓝补光，背景体积雾</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="shot" id="shot03">
+      <div class="shot-media"><img src="web/03_dragon_charge.jpg" alt="镜03 西方红龙特写，咽喉与胸腔亮起熔岩橙红光芒，金色竖瞳"><span class="shot-tag">SHOT 03 · 8.0–11.5s · 帧 193–276</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>红龙蓄力</h3><span class="zh">大特写 · 快速变焦</span></div>
+          <p class="shot-desc">巨龙深吸一口气，咽喉与胸腔缝隙亮起刺眼的熔岩橙红光芒，龙瞳骤缩锁定目标。</p>
+          <div class="audio-line"><b>音效</b>喷气引擎蓄力的低频咆哮 · 火焰滋滋声</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd><span class="mono">(2.05, −1.45, 5.02) → (2.45, −1.10, 5.18)</span>，目标咽喉/头部 <span class="mono">(4.10, 0, 5.15) → (4.20, 0, 5.42)</span></dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">40 → 95mm</span>f193–209 快速变焦；f250 起震动渐强至 0.032 m</dd></div>
+          <div class="spec"><dt>动画</dt><dd>颈部后仰 0 → 0.17 rad，张口 0 → 0.42 rad，双翼张开 0.18 → 0.34 rad</dd></div>
+          <div class="spec"><dt>材质动画</dt><dd><span class="spec-pill">D_ThroatLava 0 → 34</span><span class="spec-pill">D_EyeGold 6 → 24</span>喉部点光源 0 → 900 W，橙光从颈部鳞缝透出</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="shot" id="shot04">
+      <div class="shot-media"><img src="web/04_fire_breath.jpg" alt="镜04 红龙喷出扇形烈焰龙息，小骑士顶住塔盾，火焰沿盾牌两侧炸开"><span class="shot-tag">SHOT 04 · 11.5–16.0s · 帧 277–384</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>烈焰龙息</h3><span class="zh">全景（侧面）· 甩镜跟拍</span></div>
+          <p class="shot-desc">巨龙喷出扇形烈焰龙息，瞬间吞没地面。骑士死死顶住塔盾，火焰顺着盾牌边缘向两侧炸开。</p>
+          <div class="audio-line"><b>音效</b>震耳欲聋的烈焰爆燃 · 金属受热嗡鸣</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd>全景侧面 <span class="mono">(5.60, −13.5, 3.30)</span> 看 <span class="mono">(5.00, 0, 3.20)</span> → <b>f281–292 线性甩镜</b>至 <span class="mono">(2.40, −12.6, 2.60)</span> 看 <span class="mono">(2.20, 0, 1.50)</span> → 缓慢漂移</dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">32 → 28mm</span>火焰期震动 0.018–0.063 m + 横滚</dd></div>
+          <div class="spec"><dt>动画</dt><dd>龙颈前探 −0.22 rad、下颌大张 0.72 rad；火柱 14 组（外焰/中焰/内芯三层）+ 两侧炸开 10 团 + 地面火舌 8 团，f288 起依次点燃、每 6 帧抖动缩放；骑士弓步顶盾被推后滑 0.11 m</dd></div>
+          <div class="spec"><dt>材质 / 灯光</dt><dd><span class="spec-pill">FX_FireCore 55</span><span class="spec-pill">FX_FireMid 26</span><span class="spec-pill">FX_FireOuter 10</span><span class="spec-pill">K_ShieldSteel 0→13</span>火焰点光 2600 W + 1500 W 成为主光源</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="shot" id="shot05">
+      <div class="shot-media"><img src="web/05_shield_charge.jpg" alt="镜05 盾牌烧得通红，Q版小骑士掀开盾牌借烟雾向前狂奔"><span class="shot-tag">SHOT 05 · 16.0–20.0s · 帧 385–480</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>烧红的盾与狂奔</h3><span class="zh">近景（主观视角）· 剧烈晃动</span></div>
+          <p class="shot-desc">盾牌表面被烧得通红。火焰停歇的瞬间，骑士猛地掀开盾牌，借着烟雾掩护向前狂奔。</p>
+          <div class="audio-line"><b>音效</b>骑士低吼 · 战靴踩碎焦土的急促脚步声</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd>骑士前方倒退跟拍：<span class="mono">cam_x = knight_x + 1.48</span>，<span class="mono">y ≈ −1.86</span>，<span class="mono">z ≈ 1.02</span>；目标为骑士胸口略随步伐起伏</dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">27–28mm</span>荷兰角 6° ± 4.5°；震动 0.022（烧盾震颤）→ 0.06（掀盾瞬间）→ 0.038+（奔跑颠簸）</dd></div>
+          <div class="spec"><dt>动画</dt><dd>f385–403 顶盾；f408–414 左臂猛掀盾牌甩到身侧；f410 起冲刺 0.05 → 2.65 m（12 帧/步：腿摆 ±0.85 rad、手臂反向、起伏 0.085 m、前倾 0.30 rad）；身后烟尘升起</dd></div>
+          <div class="spec"><dt>材质 / 灯光</dt><dd><span class="spec-pill">K_ShieldSteel 峰值 20 → 4</span><span class="spec-pill">E_Smoke α0.55</span>奔跑暖色点光 650 W 跟随</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="shot" id="shot06">
+      <div class="shot-media"><img src="web/06_tail_leap.jpg" alt="镜06 巨龙巨尾横扫，Q版小骑士踏尾借力跃起在空中高举长剑"><span class="shot-tag">SHOT 06 · 20.0–26.0s · 帧 481–624</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>踏尾腾空</h3><span class="zh">中全景 · 升格慢动作 · 环绕运镜</span></div>
+          <p class="shot-desc">巨龙横扫巨尾，骑士顺势踩上龙尾借力跃起，在空中高举长剑，直刺巨龙颈部逆鳞。</p>
+          <div class="audio-line"><b>音效</b>背景音乐骤停（留白）· 锐利剑鸣声</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd>环绕圆心 <span class="mono">(3.00, 0, 1.00) → (3.72, −0.12, 3.90)</span>，半径 5.9 → 4.7 m，方位角 −108° → −8°，机高 1.55 → 3.50 m</dd></div>
+          <div class="spec"><dt>焦距 / 速度</dt><dd><span class="spec-pill">35mm</span>升格慢动作：腾空高度按 <span class="mono">1−(1−t)^2.2</span> 先快后缓</dd></div>
+          <div class="spec"><dt>动画</dt><dd>龙尾 <span class="mono">TailPivot</span> 绕 Z 轴 148° → 178° → 196° 横扫，龙身随尾 −6° → +8°；f505–512 踏上龙尾；f512–624 腾空 z 0.32 → 4.17 m，身体后仰并侧转 −18°，右臂从收势摆到过顶 −2.65 rad，双腿一收一伸</dd></div>
+          <div class="spec"><dt>材质 / 灯光</dt><dd><span class="spec-pill">D_WingMembrane 透光 0.35</span><span class="spec-pill">D_RedScale Voronoi 鳞纹</span>冷蓝主光 + 橙色轮廓光</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="shot" id="shot07">
+      <div class="shot-media"><img src="web/07_strike_sparks.jpg" alt="镜07 剑尖撞击巨龙颈部鳞片爆出耀眼火星，红龙仰天长啸"><span class="shot-tag">SHOT 07 · 26.0–30.0s · 帧 625–720</span></div>
+      <div class="shot-body">
+        <div class="shot-text">
+          <div class="shot-title"><h3>逆鳞一击</h3><span class="zh">大特写 · 定格 → 切黑</span></div>
+          <p class="shot-desc">剑尖撞击鳞片爆出耀眼火星，巨龙吃痛仰天长啸，画面在火光中切黑。</p>
+          <div class="audio-line"><b>音效</b>震天动地的龙吟 · 金属撞击巨响</div>
+        </div>
+        <dl class="specs" style="margin:0">
+          <div class="spec"><dt>相机路径</dt><dd><span class="mono">(3.30, −1.60, 5.28) → (3.45, −1.38, 5.22) → (3.55, −1.25, 5.20)</span>，始终对准击中点 <span class="mono">P = (4.25, −0.52, 5.06)</span></dd></div>
+          <div class="spec"><dt>焦距 / 震动</dt><dd><span class="spec-pill">70 → 85 → 92mm</span>f630 命中起震动 0.085 m 指数衰减，之后保持 0.02 m 龙吟震动</dd></div>
+          <div class="spec"><dt>动画</dt><dd>特写剑 f625–630 凝滞 → <b>f633 剑尖刺入 0.12 m</b> 并持续微颤；72 颗金色火花自 P 点抛物线爆出（寿命 16–40 帧）；红龙颈后仰 0.16 rad、头仰 0.42 rad、下颌大张 0.66 rad 长啸</dd></div>
+          <div class="spec"><dt>材质 / 灯光 / 切黑</dt><dd><span class="spec-pill">FX_SparkHot ×60</span><span class="spec-pill">L_Strike 9000 W 爆闪</span><span class="spec-pill">D_ThroatLava → 22</span>曝光 f696 0 → f716 −9 线性渐黑</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 材质总表 ============ -->
+  <section class="section" aria-label="材质总表">
+    <div class="sec-head"><span class="no">C</span><h2>材质总表</h2><span class="hint">Principled BSDF：颜色 / 金属度 M / 粗糙度 R / 程序化节点</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>角色</th><th>材质名</th><th>用途</th><th>Base Color</th><th>M / R</th><th>程序化 / 动画</th></tr></thead>
+        <tbody>
+          <tr><td>骑士</td><td class="mono">K_ArmorSteel</td><td>板甲</td><td><span class="swatch" style="background:#9ea8b8"></span>0.62, 0.66, 0.72</td><td class="mono">1.0 / 0.24</td><td>Noise 凹凸 0.12</td></tr>
+          <tr><td>骑士</td><td class="mono">K_GoldTrim</td><td>镶边 / 盾徽 / 剑格</td><td><span class="swatch" style="background:#db9933"></span>0.86, 0.60, 0.20</td><td class="mono">1.0 / 0.22</td><td>—</td></tr>
+          <tr><td>骑士</td><td class="mono">K_Skin</td><td>圆脸 / 手 / 耳</td><td><span class="swatch" style="background:#f2b38a"></span>0.95, 0.70, 0.54</td><td class="mono">0.0 / 0.46</td><td>次表面散射 0.12</td></tr>
+          <tr><td>骑士</td><td class="mono">K_Blush</td><td>红润脸颊</td><td><span class="swatch" style="background:#fa8575"></span>0.98, 0.52, 0.46</td><td class="mono">0.0 / 0.55</td><td>—</td></tr>
+          <tr><td>骑士</td><td class="mono">K_Hair</td><td>黑短发 / 刘海 / 眉</td><td><span class="swatch" style="background:#0d0b09"></span>0.035, 0.028, 0.024</td><td class="mono">0.0 / 0.38</td><td>—</td></tr>
+          <tr><td>骑士</td><td class="mono">K_EyeDark</td><td>大圆眼</td><td><span class="swatch" style="background:#070605"></span>0.012, 0.010, 0.008</td><td class="mono">0.0 / 0.06</td><td>高光球自发光 2.5</td></tr>
+          <tr><td>骑士</td><td class="mono">K_CapeCrimson</td><td>破旧红披风</td><td><span class="swatch" style="background:#6b0c0c"></span>0.42, 0.045, 0.045</td><td class="mono">0.0 / 0.85</td><td>Noise 凹凸 0.35</td></tr>
+          <tr><td>骑士</td><td class="mono">K_ShieldSteel</td><td>塔盾盾面</td><td><span class="swatch" style="background:#807366"></span>0.50, 0.45, 0.38</td><td class="mono">0.9 / 0.38</td><td><b>受热自发光 0→20→0</b>（橙红 1.0, 0.22, 0.03）</td></tr>
+          <tr><td>骑士</td><td class="mono">K_SwordBlade</td><td>长剑 / 特写剑</td><td><span class="swatch" style="background:#e0e6f0"></span>0.88, 0.90, 0.94</td><td class="mono">1.0 / 0.08</td><td>—</td></tr>
+          <tr><td>红龙</td><td class="mono">D_RedScale</td><td>鳞片（全身）</td><td><span class="swatch" style="background:#a31408"></span>0.40, 0.040, 0.018</td><td class="mono">0.0 / 0.42</td><td>Voronoi F1 凹凸 scale 16 / 0.6 / 0.07</td></tr>
+          <tr><td>红龙</td><td class="mono">D_BellyCream</td><td>腹甲 / 颈腹</td><td><span class="swatch" style="background:#e0b07a"></span>0.78, 0.60, 0.40</td><td class="mono">0.0 / 0.50</td><td>Voronoi 凹凸 0.45</td></tr>
+          <tr><td>红龙</td><td class="mono">D_WingMembrane</td><td>翼膜</td><td><span class="swatch" style="background:#b84018"></span>0.52, 0.11, 0.035</td><td class="mono">0.0 / 0.55</td><td>自发光 0.35（透光感）+ Noise 凹凸</td></tr>
+          <tr><td>红龙</td><td class="mono">D_Horn</td><td>龙角 / 眉骨</td><td><span class="swatch" style="background:#6b5848"></span>0.20, 0.15, 0.11</td><td class="mono">0.0 / 0.58</td><td>Noise 凹凸</td></tr>
+          <tr><td>红龙</td><td class="mono">D_Claw</td><td>利爪</td><td><span class="swatch" style="background:#1f1c19"></span>0.045, 0.040, 0.036</td><td class="mono">0.25 / 0.30</td><td>—</td></tr>
+          <tr><td>红龙</td><td class="mono">D_EyeGold</td><td>金色竖瞳</td><td><span class="swatch" style="background:#ff8c0f"></span>自发光 1.0, 0.55, 0.06</td><td class="mono">—</td><td><b>强度 6 → 24 → 30</b>，黑色竖瞳叠在前方</td></tr>
+          <tr><td>红龙</td><td class="mono">D_ThroatLava</td><td>咽喉 / 口腔熔岩光</td><td><span class="swatch" style="background:#ff4d08"></span>自发光 1.0, 0.30, 0.03</td><td class="mono">—</td><td><b>强度 0 → 34 → 0 → 22</b></td></tr>
+          <tr><td>环境</td><td class="mono">E_VolcanicRock</td><td>地面 / 岩块</td><td><span class="swatch" style="background:#1d1816"></span>0.035, 0.030, 0.027</td><td class="mono">0.0 / 0.92</td><td>Noise 大尺度起伏 + Voronoi 裂纹凹凸</td></tr>
+          <tr><td>环境</td><td class="mono">E_LavaGlow</td><td>熔岩裂缝</td><td><span class="swatch" style="background:#ff5a0a"></span>自发光 1.0, 0.22, 0.02</td><td class="mono">—</td><td>强度 14</td></tr>
+          <tr><td>特效</td><td class="mono">FX_FireCore / Mid / Outer</td><td>龙息三层火焰</td><td>黄白 / 橙 / 暗红</td><td class="mono">—</td><td><b>自发光 55 / 26 / 10</b>，f288 点火 f390 熄灭</td></tr>
+          <tr><td>特效</td><td class="mono">FX_Spark / SparkHot</td><td>漂浮火星 / 剑击火花</td><td>橙 / 金白</td><td class="mono">—</td><td>自发光 30 / 60</td></tr>
+          <tr><td>特效</td><td class="mono">E_Dust / E_Smoke</td><td>烟尘团</td><td>暖灰 / 冷灰</td><td class="mono">α 0.42 / 0.55</td><td>EEVEE Blended 半透明</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 灯光 ============ -->
+  <section class="section" aria-label="灯光方案">
+    <div class="sec-head"><span class="no">D</span><h2>灯光方案</h2><span class="hint">冷蓝基底 × 熔岩橙强调</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>灯名</th><th>类型</th><th>位置 / 对准</th><th>能量 · 颜色</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">L_KeyCool</td><td>SUN</td><td>方向对准 (3, 0, 1.5)</td><td class="mono">1.1 · 0.55 0.68 1.0</td><td>冷蓝主光</td></tr>
+          <tr><td class="mono">L_FillBlue</td><td>AREA 5 m</td><td>(−4, −5.5, 4.5)</td><td class="mono">900 W · 0.45 0.62 1.0</td><td>冷补光</td></tr>
+          <tr><td class="mono">L_RimOrange</td><td>AREA 4 m</td><td>(9.5, 4, 6.5)</td><td class="mono">3500 W · 1.0 0.42 0.12</td><td>橙红轮廓光</td></tr>
+          <tr><td class="mono">L_GroundLava</td><td>POINT</td><td>(8.5, −1.5, 0.8)</td><td class="mono">1500 W · 1.0 0.32 0.07</td><td>地面熔岩反光</td></tr>
+          <tr><td class="mono">L_Throat</td><td>POINT</td><td>(3.85, −0.85, 4.55)</td><td class="mono">0 → 1200 W 动画</td><td>镜03/07 咽喉蓄力光</td></tr>
+          <tr><td class="mono">L_Mouth</td><td>POINT</td><td>(3.10, −0.25, 5.10)</td><td class="mono">0 → 1500 W 动画</td><td>口腔与喷火起点</td></tr>
+          <tr><td class="mono">L_Fire1 / Fire2</td><td>POINT</td><td>(2.3, 0, 3.0) / (0.9, −0.5, 1.3)</td><td class="mono">0 → 2600 W / 1500 W</td><td>镜04 龙息照明</td></tr>
+          <tr><td class="mono">L_Strike</td><td>POINT</td><td>(4.15, −0.75, 5.10)</td><td class="mono">0 → 9000 W 爆闪</td><td>镜07 剑击照亮</td></tr>
+          <tr><td class="mono">L_RunRim</td><td>POINT</td><td>(2.0, −1.2, 1.6)</td><td class="mono">0 → 650 W</td><td>镜05 奔跑暖光</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 审核清单 + 步骤 ============ -->
+  <section class="section" aria-label="审核与后续步骤">
+    <div class="sec-head"><span class="no">E</span><h2>审核与后续步骤</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>审核确认项</h3>
+        <ul class="checklist">
+          <li><span class="box"></span><span>骑士形象：Q 版宝宝脸 + 银灰金边重甲 + 狮鹫纹章塔盾 + 红披风<small>见 00 号设定图；Blender 版为程序化简化造型</small></span></li>
+          <li><span class="box"></span><span>红龙形象：深红鳞片 + 米黄腹甲 + 橙红翼膜 + 灰褐龙角<small>参考 input/红龙/0.png</small></span></li>
+          <li><span class="box"></span><span>场景：焦黑火山岩遗迹 + 熔岩裂缝 + 远景断柱 + 浓雾 + 火星</span></li>
+          <li><span class="box"></span><span>七镜构图、运镜与时间分配<small>4.0 / 4.0 / 3.5 / 4.5 / 4.0 / 6.0 / 4.0 秒</small></span></li>
+          <li><span class="box"></span><span>相机参数与材质 / 灯光方案</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>通过后的运行步骤</h3>
+        <ol class="steps">
+          <li><div><b>安装 Blender</b>（免费开源，无需账号）：<br><span class="mono">winget install BlenderFoundation.Blender</span></div></li>
+          <li><div><b>渲染 7 张 3D 关键帧静帧</b>复核造型与构图
+<pre><span class="c"># 约 1–3 分钟 → image/keyframes/</span>
+blender --background --python code\dragon_knight_blender.py -- --stills</pre></div></li>
+          <li><div><b>快速预览整片</b>（640×360 低采样）
+<pre>blender --background --python code\dragon_knight_blender.py -- --preview</pre></div></li>
+          <li><div><b>正式输出 mp4</b>（1280×720 · 24fps · 30s · H.264）
+<pre>blender --background --python code\dragon_knight_blender.py
+<span class="c"># → video/knight_and_red_dragon.mp4</span></pre></div></li>
+          <li><div><b>其他参数</b>：<span class="mono">--shots 01,04</span> 单镜渲染 · <span class="mono">--no-render</span> 只存 <span class="mono">data/knight_red_dragon.blend</span> · <span class="mono">--cycles</span> 无 GPU 时改用 Cycles CPU</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>概念图：阿里云百炼 <span class="mono">qwen-image-3.0</span> 文生图（8 张，2688×1536），仅文字描述角色特征，未上传任何宝宝照片。</div>
+    <div>规格文档：<span class="mono">docs/STORYBOARD.md</span> · Blender 脚本：<span class="mono">code/dragon_knight_blender.py</span> · 原始分镜：<span class="mono">input/红龙 骑士与西方红龙.txt</span></div>
+  </footer>
+
+</main>
