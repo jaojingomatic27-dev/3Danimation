@@ -1,5 +1,27 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 20:50] v20261222-20c 多图参考 + 定妆三视图 → 动作镜头；盾徽改为金色飞马
+
+- **输入命令**（用户追加）: "可以多上传几张照片 让骑士的形象更写实"；"可以先生成一个类似定妆照 人物三视图 然后其他动作都根据这个三视图 动作要自然"；"盾上的徽章是一匹飞马"
+- **PROJECT_INDEX 变更**: 新增 `gen_storyboard_v2b_edits.sh`、`gen_storyboard_v2c_turnaround.sh`、`gen_storyboard_v2c_actions.sh` 与 `00_knight_turnaround.png` 等条目；标注 `image/storyboard_v2/` 为本地 gitignore
+- **关键发现**:
+  1. qwen-image-3.0 `bl image edit` 单次最多 3 张参考图（传 4 张报 HTTP 400 InvalidParameter）→ 选用 111237 正面 / 111229 3/4 侧脸 / 111240 抬头 3 张
+  2. 新流程：3 张照片 → `00_knight_turnaround.png` 定妆三视图（正/侧/背） + `00_knight_portrait.png` 定妆照 + `02_knight_face_closeup.png` 脸部特写（3 图参考版面部相似度明显更高：单眼皮、婴儿肥脸颊）
+  3. 镜 01、03–08 共 7 张动作镜头全部 `bl image edit --image 00_knight_turnaround.png` 生成：同一张宝宝脸、同一套做旧板甲、盾徽金色飞马、动作自然（屈膝压重心、弓步顶盾、跃起劈砍、背对镜头仰望等）
+  4. 盾徽由“狮鹫”改为“飞马（金色有翼骏马）”：v2 所有提示词、`code/dragon_knight_blender.py` 文本、`docs/STORYBOARD.md`、`image/storyboard_v2/review.html` 同步替换（v1 历史文件保留）
+  5. 审核页 `image/storyboard_v2/review.html` 增加定妆三视图卡片与一致性流程说明；重新截图（整页 1280×13798，移动端 scrollWidth=390）
+  6. 公开仓库仅提交代码/文档，`image/storyboard_v2/`（含照片图生图人脸）留在本地
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/gen_storyboard_v2b_edits.sh` | 3 张照片 → 定妆照 + 脸部特写 |
+  | `code/gen_storyboard_v2c_turnaround.sh` | 3 张照片 → 定妆三视图 |
+  | `code/gen_storyboard_v2c_actions.sh` | 三视图 → 7 张动作镜头（动作自然） |
+  | `image/storyboard_v2/*.png`（本地） | 10 张终版概念图（含 `00_knight_turnaround.png`）+ 更新缩略图 / 审核页截图 |
+  | `image/storyboard_v2/review.html` | 角色设定区改为三视图 + 定妆照 + 脸部特写；飞马盾徽 |
+  | `code/dragon_knight_blender.py` / `docs/STORYBOARD.md` | 飞马盾徽文本同步；流程说明 |
+  | `CONTEXT.md` / `PROJECT_INDEX.md` / `terminal/output.md` | 续接上下文与索引更新 |
+
 ## [2026-12-22 20:25] v20261222-20b v2 改版：《权力的游戏》写实风 · 写实宝宝脸 · 四回合打斗 · 8 镜 40s
 
 - **输入命令**（用户粘贴）: "电视剧 权力的游戏 风格；骑士着装可以 但骑士的脸要写实风格 越像照片中人物越好；打斗要四个回合 龙分别用 1.爪（特写）2.尾巴（中景）3.在地上用火焰（摄影机360度旋转）4.飞起来用火焰攻击（这时候要用全景）；最后骑士挥出宝剑杀伤红龙 红龙飞跑；红龙用烈焰攻击时 骑士要在龙的对面用盾牌奋力挡住火焰。"

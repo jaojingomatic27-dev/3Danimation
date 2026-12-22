@@ -57,4 +57,8 @@
 - v2 概念图：`image/storyboard_v2/00~08_*.png`（9 张）；审核页 `image/storyboard_v2/review.html`（整页长图 `review_screenshot.png`）
 - v2 规格：`docs/STORYBOARD.md`（40.0s / 960 帧 / 24fps，8 镜：01 回合1 爪 4.0s / 02 写实脸部特写 3.0s / 03 回合2 尾 5.0s / 04 回合3 地面火 360° 环绕 7.0s / 05 回合4 起飞 4.0s / 06 回合4 空中火全景 6.0s / 07 挥剑重创 5.5s / 08 红龙飞跑 5.5s）
 - v2 Blender 脚本已覆盖写入 `code/dragon_knight_blender.py`（红龙根节点 DX=2.5 右移；`--stills` 输出 `image/keyframes/v2_shot*.png`；整片输出 `video/knight_and_red_dragon_v2.mp4`；.blend 存 `data/knight_red_dragon_v2.blend`）；仍**未实机运行**，装 Blender 后先 `--stills` 验证
-- 状态：**等待用户审核 v2 分镜**
+- v2b/v2c 修订（20:45）：用户追加要求 → ① 多上传照片让骑士更写实 ② 先生成定妆三视图，其他动作镜头都根据三视图生成、动作自然 ③ **盾徽是一匹飞马（金色有翼骏马）**，不是狮鹫
+  - 共上传 3 张宝宝照片（正面 111237 / 3/4 侧脸 111229 / 抬头 111240；qwen-image-3.0 每次最多 3 张参考图，4 张会报 HTTP 400 InvalidParameter）
+  - `00_knight_turnaround.png` 定妆三视图（正/侧/背，灰棚）→ 镜 01、03–08 全部 `bl image edit --image turnaround` 生成，脸、盔甲、飞马盾徽一致；`00_knight_portrait.png`、`02_knight_face_closeup.png` 用 3 张照片直接生成
+  - 脚本 `code/dragon_knight_blender.py` 内注释/文本已把“狮鹫”改为“飞马”（盾徽几何仍为简化金饰，如需更像飞马可在 Blender 里再雕）
+- 状态：**等待用户审核 v2 分镜（已含定妆三视图版概念图）**
