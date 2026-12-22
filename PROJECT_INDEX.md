@@ -28,4 +28,5 @@
 | `code/generate_hook_box.py` | 钩子+盒子组合 STL 生成器 |
 | `code/verify_hook_box.py` | hook_with_box.stl 验证脚本 |
 | `CLAUDE.md` | 项目专用规则 |
+| `CONTEXT.md` | 建模上下文（续接用摘要） |
 | `PROJECT_LOG.md` | 项目日志 |

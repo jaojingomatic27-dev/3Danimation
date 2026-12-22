@@ -1,5 +1,20 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 19:45] 新增续接上下文 CONTEXT.md
+
+- **输入命令**: "我现在要在C:\AI\3Danimation 里继续之前关于3d建模的的对话"（`claude -c` 提示 No conversation found）
+- **PROJECT_INDEX 变更**: 新增 `CONTEXT.md`
+- **关键发现**:
+  1. 本机 `~/.claude/projects` 下没有旧的 3D 建模会话（原对话不在本机）
+  2. `claude -c` 只能继续当前文件夹已有会话；新文件夹首次需运行 `claude`
+  3. 根据现有脚本与 `PROJECT_INDEX.md` 整理模型参数与历史到 `CONTEXT.md`
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `CONTEXT.md` | 建模上下文摘要（模型尺寸/脚本/历史/续接方式） |
+  | `PROJECT_INDEX.md` | 新增 CONTEXT.md 条目 |
+  | `PROJECT_LOG.md` | 本条目 |
+
 ## [2026-12-22 19:35] 从 knowledge-base 独立为项目
 
 - **输入命令**: "C:\AI\knowledge-base\3d 把这个文件夹里的内容和项目 单独独立出一个项目 项目文件夹 C:\AI\3Danimation ..."
