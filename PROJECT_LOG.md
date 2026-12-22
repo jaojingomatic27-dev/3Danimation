@@ -1,5 +1,31 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 20:25] v20261222-20b v2 改版：《权力的游戏》写实风 · 写实宝宝脸 · 四回合打斗 · 8 镜 40s
+
+- **输入命令**（用户粘贴）: "电视剧 权力的游戏 风格；骑士着装可以 但骑士的脸要写实风格 越像照片中人物越好；打斗要四个回合 龙分别用 1.爪（特写）2.尾巴（中景）3.在地上用火焰（摄影机360度旋转）4.飞起来用火焰攻击（这时候要用全景）；最后骑士挥出宝剑杀伤红龙 红龙飞跑；红龙用烈焰攻击时 骑士要在龙的对面用盾牌奋力挡住火焰。"
+- **PROJECT_INDEX 变更**: 新增 `image/storyboard_v2/`、`code/gen_storyboard_v2_images.sh` 及 9 张 v2 概念图 / 审核页条目；更新 `code/dragon_knight_blender.py` 说明为 v2
+- **关键发现**:
+  1. 骑士脸写实贴近照片 → 经用户确认，上传 1 张照片 `input/骑士/IMG_20261107_111237.jpg` 到阿里云百炼做 `bl image edit` 图生图参考，生成 `00_knight_portrait` 与 `02_knight_face_closeup`，宝宝面部特征保留度高
+  2. 其余 7 张用 `bl image generate` 文生图（GOT 风格统一提示词）；共 9 张 2688×1536
+  3. Artifact 在线发布不可用（无 claude.ai 登录）→ 本地审核页 `image/storyboard_v2/review.html`
+  4. v2 时间线：40.0s / 960 帧 @24fps；8 镜：01 回合1 爪 4.0s / 02 写实脸部特写 3.0s / 03 回合2 尾 5.0s / 04 回合3 地面火 360° 环绕 7.0s / 05 回合4 起飞 4.0s / 06 回合4 空中火全景 6.0s / 07 挥剑重创 5.5s / 08 红龙飞跑 5.5s
+  5. Blender 脚本重写：红龙根节点 DX=2.5 右移；写实五官（眼白/虹膜/瞳孔/高光/眼睑/厚眉/唇/肉感脸颊/烟灰）；相机 DOF（f/2.0 脸部特写）；360° 环绕轨道（中心 (4.9,0)，R=9.8m，绕到龙后自动升高）；地面/空中两套龙息；龙尾击盾火花、剑击火花 + 黑血、伤口余烬；仅 `py_compile` 通过，**仍未实机运行**
+  6. 公开仓库提交仍排除 `input/`；`image/storyboard_v2/` 含照片图生图人脸，已加入 `.gitignore` 仅本地保存（自动推送被拦截后改为只提交代码/文档）
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/gen_storyboard_v2_images.sh` | v2 概念图批量生成（2 张图生图 + 7 张文生图） |
+  | `code/dragon_knight_blender.py` | 重写为 v2（8 镜 960 帧 40s；输出 `video/knight_and_red_dragon_v2.mp4`、`data/knight_red_dragon_v2.blend`、`image/keyframes/v2_shot*.png`） |
+  | `code/make_storyboard_thumbs.py` | 同时处理 storyboard 与 storyboard_v2 |
+  | `code/screenshot_review.py` | 参数化子目录（默认 storyboard_v2） |
+  | `image/storyboard_v2/00_knight_portrait.png` ~ `08_dragon_flees_wide.png` | 9 张 v2 概念图 |
+  | `image/storyboard_v2/web/*.jpg` | 9 张网页缩略图 |
+  | `image/storyboard_v2/review.html` | v2 分镜审核页（铁灰+古铜金+熔岩橙主题；四回合条 + 8 镜卡片 + 材质/灯光表） |
+  | `image/storyboard_v2/review_screenshot.png` / `review_mobile.png` | 审核页长图 / 移动端首屏（scrollWidth=390 无横向溢出） |
+  | `docs/STORYBOARD.md` | 重写为 v2 规格表 |
+  | `CONTEXT.md` / `PROJECT_INDEX.md` | 新增 v2 上下文与条目 |
+  | `terminal/output.md` | 追加 v2 交付摘要 |
+
 ## [2026-12-22 20:10] v20261222-20 《骑士与西方红龙》分镜概念图 + 相机/材质方案 + Blender 渲染脚本
 
 - **输入命令**: "根据脚本 C:\AI\3Danimation\input\红龙 骑士与西方红龙.txt 生成 关键帧或者分镜图片、相机和材质；我审核通过后 下载blender 然后用 blender 批量运行、可在后台无界面运行，直接输出 mp4；骑士形象 见图片 input\骑士；红龙形象 见图片 input\红龙"

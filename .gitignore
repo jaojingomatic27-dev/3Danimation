@@ -9,3 +9,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# v2 分镜：含以宝宝照片图生图得到的写实人脸图像，仅本地保存，不提交公开仓库
+image/storyboard_v2/
