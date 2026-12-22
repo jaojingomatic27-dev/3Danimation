@@ -29,6 +29,8 @@ if "--bgm" in sys.argv:
         bgm = None
 if "--orig-gain" in sys.argv:
     orig_gain = sys.argv[sys.argv.index("--orig-gain") + 1]
+if "--out" in sys.argv:
+    OUT_FINAL = sys.argv[sys.argv.index("--out") + 1]
 
 clips = []
 for s in SHOTS:

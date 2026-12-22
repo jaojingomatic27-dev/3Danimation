@@ -81,3 +81,10 @@
 - 成片：`video/knight_red_dragon_bailian_v2.mp4`（39.27s，含占位 BGM `video/bgm_placeholder.wav`）
 - 原始片段：`video/bailian_v3d/shot01~08.mp4`；抽帧拼图 `video/bailian_v3d/check/final_sheet.jpg`
 - BGM 推荐：`docs/BGM_RECOMMENDATIONS.md`（Cue Sheet + 免版权曲目 Scott Buckley / Kevin MacLeod 等 + AI 配乐提示词 + 换 BGM 命令）
+
+## 2026-12-22 21:55 — Legionnaire 高潮 BGM + 抖音发布文案
+
+- BGM：Scott Buckley《Legionnaire》高潮段 137.6–176.9s（39.3s，CC-BY 4.0）→ `video/bgm_legionnaire_climax.wav`
+- 成片：`video/knight_red_dragon_bailian_v2_legionnaire.mp4`（39.27s，原声 0.15 + BGM）
+- 署名：`'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au`
+- 抖音标题/文案/标签/AI 标识/合规：`docs/DOUYIN_POST.md`

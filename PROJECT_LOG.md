@@ -1,5 +1,24 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 21:55] v20261222-21e Legionnaire 高潮段 BGM 成片 + 抖音发布文案
+
+- **输入命令**: "用Scott Buckley《Legionnaire 的高潮部分做背景音乐 我如果要发到抖音 需要起什么名字 还需要加什么文字说明"
+- **PROJECT_INDEX 变更**: 新增 `docs/DOUYIN_POST.md`；更新 video 输出说明
+- **关键发现**:
+  1. 从 Scott Buckley 官网抓取《Legionnaire》mp3（3:04，CC-BY 4.0，署名格式：'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au）保存到 `assets/music/`（gitignore）
+  2. numpy 响度分析：全曲 0–177s 逐渐增强，高潮/终章峰值在 173.5–176.9s，177–180s 收束；截取 137.6s–176.9s（39.3s）配 39.3s 成片，淡入 0.6s / 淡出 2.2s / loudnorm -14 LUFS → `video/bgm_legionnaire_climax.wav`
+  3. `assemble_bailian_video.py` 新增 `--out` 参数；混音参数原声 0.15 + BGM → `video/knight_red_dragon_bailian_v2_legionnaire.mp4`（39.27s，平均 -16.2dB，峰值 -4.0dB）
+  4. 抖音文案 `docs/DOUYIN_POST.md`：标题 4 选、描述文案 3 版、置顶评论（含 CC-BY 署名）、话题标签、AI 生成声明、宝宝肖像隐私、音乐版权申诉、合集规划
+  5. 备注：视频以 1280×720 横屏 39s 生成，抖音竖屏信息流中横屏显示较小，可后续裁剪 9:16 或加黑边/竖屏封面
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/assemble_bailian_video.py` | 新增 `--out` 输出路径参数 |
+  | `docs/DOUYIN_POST.md` | 抖音发布文案与合规说明 |
+  | `assets/music/sb_legionnaire.mp3`、`_mono16k.wav`（本地 gitignore） | BGM 原曲与分析缓存 |
+  | `video/bgm_legionnaire_climax.wav`（本地 gitignore） | 高潮段 39.3s 剪辑 |
+  | `video/knight_red_dragon_bailian_v2_legionnaire.mp4`（本地 gitignore） | **Legionnaire 版成片** |
+
 ## [2026-12-22 21:40] v20261222-21d 百炼 wan3.0-video 生成写实 8 镜成片 + 占位 BGM + 背景音乐推荐
 
 - **输入命令**: "根据分镜 脚本 和三视图用百炼模型生成视频 并推荐背景音乐"

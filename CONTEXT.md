@@ -86,3 +86,13 @@
 - 成片：`video/knight_red_dragon_bailian_v2.mp4`（39.27s，56.6MB，1280×720，混入 BGM 与原声 0.40）；`code/assemble_bailian_video.py` 支持 `--bgm <mp3>` 换音乐
 - BGM 推荐文档：`docs/BGM_RECOMMENDATIONS.md`（Cue Sheet + Scott Buckley/Kevin MacLeod/YouTube Audio Library 等免版权曲目 + AI 音乐提示词 + SFX 建议）
 - `video/bailian_v3d/`、`video/*.wav`、`video/*.mp4` 已 gitignore
+
+
+## Douyin 版：Legionnaire 高潮 BGM + 发布文案（2026-12-22 21:55）
+
+- 按用户要求下载 Scott Buckley《Legionnaire》（官网 mp3：https://www.scottbuckley.com.au/wp-content/audio/sb_legionnaire.mp3 ，3:04，CC-BY 4.0）到 `assets/music/`（gitignore）
+- 响度分析后截取高潮段 137.6s–176.9s（39.3s，含结尾收束），淡入 0.6s / 淡出 2.2s / loudnorm -14 LUFS → `video/bgm_legionnaire_climax.wav`
+- 重新混音：`python code/assemble_bailian_video.py --bgm video/bgm_legionnaire_climax.wav --orig-gain 0.15 --out .../knight_red_dragon_bailian_v2_legionnaire.mp4`（新增 --out 参数；原声 0.15 + BGM）
+- 成片：`video/knight_red_dragon_bailian_v2_legionnaire.mp4`（39.27s，56.6MB，1280×720，音频均值 -16.2dB 峰值 -4.0dB）
+- 署名（CC-BY 4.0 必填）：`'Legionnaire (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au`
+- 抖音文案：`docs/DOUYIN_POST.md`（标题、描述 A/B/C、置顶评论、话题标签、AI 生成标识、肖像隐私、合集规划）
