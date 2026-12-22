@@ -67,3 +67,10 @@
 - 预览动画：`video/preview_knight_and_red_dragon_v2.mp4`（640×360，960 帧 40s，约 0.2s/帧）
 - 修复：Blender 5.x 视频输出需 `media_type='VIDEO'`；碎石缩放 bug；灯光/雾/火焰过曝/尘雾球/镜02·03·07·08 相机
 - 实机风格为程序化低模卡通 previz，与概念图写实风格差距大；正式 1280×720 mp4 尚未渲染
+
+## 2026-12-22 21:15 — 红龙/长剑/塔盾三视图 + 写实 3D 路线
+
+- 红龙三视图 `09_dragon_turnaround.png`（参考 input/红龙/0.png）
+- 长剑三视图 `10_sword_turnaround.png`、塔盾三视图 `11_shield_turnaround.png`（参考角色三视图，盾面金色飞马）
+- 审核页新增「写实 3D 建模素材 · 三视图」板块
+- 写实 3D 指南：`docs/REALISTIC_3D_PIPELINE.md`（A 多视图图生3D→Blender绑定→Cycles；B Blender 内精修；C 手工雕刻/照片建模）

@@ -67,3 +67,11 @@
   - Blender 5.x 视频输出需 `image_settings.media_type='VIDEO'` 再设 `file_format='FFMPEG'`（已修入脚本）
   - 实机 3D 为程序化低模卡通 previz（大头 Q 版骑士、圆胖红龙、球链火焰/尾巴），与概念图写实风格差距大；写实 3D 需外部高精度模型/贴图
   - 正式 1280×720 成片命令：`blender --background --python code\dragon_knight_blender.py` → `video/knight_and_red_dragon_v2.mp4`（未运行，约 0.2s/帧@640×360 预览，正式更慢）
+
+
+## 写实 3D 素材与路线（2026-12-22 21:15）
+
+- 新增三视图（均在 `image/storyboard_v2/`，本地 gitignore）：`09_dragon_turnaround.png`（参考 `input/红龙/0.png`）、`10_sword_turnaround.png`、`11_shield_turnaround.png`（参考角色三视图）
+- 写实 3D 路线文档：`docs/REALISTIC_3D_PIPELINE.md`（路线 A：多视图图生3D + Blender 整理 + Cycles；路线 B：Blender 内精修现有程序化模型；路线 C：手工雕刻/照片建模）
+- 硬件：RTX 2070 Max-Q 8GB、16GB 内存、1.5TB 磁盘；Blender 5.3.1 已装
+- 等待用户选择路线（A 云服务需用户导出 FBX/GLB 或 API Key；A 本地开源可由我尝试安装 Hunyuan3D/TRELLIS；B 我可直接在 .blend 上做）

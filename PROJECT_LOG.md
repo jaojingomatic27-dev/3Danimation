@@ -1,5 +1,24 @@
 # PROJECT_LOG — C:\AI\3Danimation
 
+## [2026-12-22 21:15] v20261222-21b 红龙/长剑/塔盾三视图 + 写实 3D 路线文档
+
+- **输入命令**: "根据 C:\AI\3Danimation\input\红龙 生成红龙三视图；生成剑和盾三视图；我要做写实 3D 需要怎么做"
+- **PROJECT_INDEX 变更**: 新增 `docs/REALISTIC_3D_PIPELINE.md`、`code/gen_assets_3views.sh`、`09/10/11_*_turnaround.png` 条目
+- **关键发现**:
+  1. `code/gen_assets_3views.sh` 用 `bl image edit` 图生图：红龙三视图以 `input/红龙/0.png` 为参考（正/侧/背，双翼半展）；长剑、塔盾三视图以 `00_knight_turnaround.png` 为参考（剑：正面/侧面/剑柄；盾：正面飞马/侧面/背面木纹皮带）
+  2. 3 张图均一次成功，2688×1536，风格与角色三视图统一（灰色摄影棚 + 低饱和写实）
+  3. 审核页 `image/storyboard_v2/review.html` 新增「写实 3D 建模素材 · 三视图」板块（13 张缩略图，整页 1280×14732，移动端无横向溢出）
+  4. 写实 3D 路线：A 多视图图生 3D（Tripo3D / Meshy / 混元3D / Rodin / 本地 Hunyuan3D、TRELLIS）→ Blender 清理重拓扑/绑定/套现有 8 镜时间线 → Cycles GPU 渲染；B 在现有 .blend 上做 PBR/置换/Cycles 精修（上限手办级）；C 手工雕刻/CC4 照片建模（最高质量）
+  5. 本机硬件 RTX 2070 Max-Q 8GB / 16GB RAM：本地跑 Hunyuan3D/TRELLIS 显存偏紧；云服务更方便
+  6. 等待用户选择路线与是否提供图生 3D 导出文件/API Key
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/gen_assets_3views.sh` | 红龙 / 长剑 / 塔盾三视图生成脚本 |
+  | `image/storyboard_v2/09_dragon_turnaround.png` 等 3 张（本地） | 三视图素材 + 缩略图 + 审核页更新 |
+  | `docs/REALISTIC_3D_PIPELINE.md` | 写实 3D 制作路线完整指南 |
+  | `CONTEXT.md` / `PROJECT_INDEX.md` / `terminal/output.md` | 上下文与索引 |
+
 ## [2026-12-22 21:05] v20261222-21 安装 Blender 5.3.1，首次实机运行并渲染 v2 关键帧静帧 + 预览动画
 
 - **输入命令**: "可以下载blender按计划进行下一步了 是先生成骑士和龙的3d模型吗"

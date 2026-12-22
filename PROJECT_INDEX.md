@@ -39,14 +39,19 @@
 | `code/make_storyboard_thumbs.py` | 概念图压缩为网页缩略图（`image/storyboard/web/*.jpg`） |
 | `code/screenshot_review.py` | Playwright 给审核页截图（本地检查 / 长图） |
 | `docs/STORYBOARD.md` | 分镜 / 相机 / 材质 / 灯光规格表 + 审核清单 |
+| `docs/REALISTIC_3D_PIPELINE.md` | **写实 3D 制作路线**（三视图→图生3D→Blender 绑定/材质→Cycles 渲染；三条路线 + 最小落地计划） |
 | `code/gen_storyboard_v2_images.sh` | v2 初版概念图脚本（9 张，00/02 用 1 张宝宝照片图生图；已由 v2c 取代） |
 | `code/gen_storyboard_v2b_edits.sh` | v2b：3 张宝宝照片多图参考 → 定妆照 `00_knight_portrait.png` + 脸部特写 `02_knight_face_closeup.png` |
 | `code/gen_storyboard_v2c_turnaround.sh` | v2c 第 1 步：3 张照片 → 写实角色定妆三视图 `00_knight_turnaround.png`（正/侧/背） |
 | `code/gen_storyboard_v2c_actions.sh` | v2c 第 2 步：以三视图为唯一角色参考，生成镜 01、03–08 全部动作镜头（人物一致 + 动作自然） |
+| `code/gen_assets_3views.sh` | 写实 3D 素材：参考 `input/红龙/0.png` 生成红龙三视图，参考角色三视图生成长剑、塔盾三视图 |
 | `image/storyboard_v2/00_knight_turnaround.png` | **v2 角色定妆三视图**（正/侧/背，3 张宝宝照片图生图；动作镜头的角色参考基准） |
 | `image/storyboard_v2/00_knight_portrait.png` | v2 角色定妆照：写实宝宝脸小骑士（3 张照片参考，盾徽金色飞马） |
 | `image/storyboard_v2/01~08_*.png` | v2 八镜概念图（均以定妆三视图为角色参考生成；盾徽金色飞马）：回合1 爪 / 脸部特写 / 回合2 尾 / 回合3 地面火 / 回合4 起飞 / 回合4 空中火 / 挥剑重创 / 红龙飞跑 |
-| `image/storyboard_v2/web/*.jpg` | v2 网页缩略图（10 张） |
+| `image/storyboard_v2/09_dragon_turnaround.png` | **红龙三视图**（参考 `input/红龙/0.png`，正/侧/背） |
+| `image/storyboard_v2/10_sword_turnaround.png` | **长剑三视图**（正面 / 侧面 / 剑柄细节） |
+| `image/storyboard_v2/11_shield_turnaround.png` | **塔盾三视图**（正面金色飞马 / 侧面 / 背面木纹皮带） |
+| `image/storyboard_v2/web/*.jpg` | v2 网页缩略图（13 张） |
 | `image/storyboard_v2/review.html` | **v2 分镜审核页（浏览器直接打开）** |
 | `image/storyboard_v2/review_screenshot.png` / `review_mobile.png` | v2 审核页整页长图 / 移动端首屏 |
 | `image/storyboard/` | v1：Q 版宝宝脸小骑士三视图设定与 7 镜概念图、审核页（30s） |
