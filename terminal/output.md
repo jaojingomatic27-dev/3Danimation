@@ -1,26 +1,24 @@
-## 2026-12-22 20:05 — AI 大模型 + Blender 动画问答
+## 2026-12-22 20:10 — 《骑士与西方红龙》分镜审核交付摘要
 
-### 1. 大模型调用 Blender 做动画是真的
+**本次交付**
+- 8 张概念图：`image/storyboard/00_knight_design.png`（Q 版宝宝脸小骑士三视图）+ `01~07_*.png`（7 镜分镜概念图，qwen-image-3.0 文生图，2688×1536）
+- 审核页：`image/storyboard/review.html`（浏览器直接打开；整页长图 `review_screenshot.png`，移动端首屏 `review_mobile.png`）
+- 规格文档：`docs/STORYBOARD.md`（7 镜时间码 / 相机关键点 / 焦距 / 震动 / 动画 / 材质 / 灯光 / 审核清单）
+- Blender 脚本：`code/dragon_knight_blender.py`（EEVEE，1280×720，24fps，720 帧 = 30s，程序化建模 + 关键帧动画 + 后台渲染 mp4）
 
-大模型（Claude、GPT 等）本身不渲染动画，而是当"导演/程序员"，Blender 当"执行器"。常见三种实现：
+**镜头时间线**
+| 镜号 | 时间 | 内容 | 运镜 | 焦距 |
+|---|---|---|---|---|
+| 01 | 0–4.0s | 龙爪压顶 | 特写→仰拍广角 极速后拉 | 50→22→20mm |
+| 02 | 4.0–8.0s | 单膝跪地举盾 | 中景低角度 缓慢推镜 | 50→62mm |
+| 03 | 8.0–11.5s | 红龙蓄力亮喉 | 大特写 快速变焦 | 40→95mm |
+| 04 | 11.5–16.0s | 扇形龙息顶盾 | 全景侧面 甩镜跟拍 | 32→28mm |
+| 05 | 16.0–20.0s | 烧红盾→掀盾狂奔 | 近景主观 剧烈晃动 | 28mm |
+| 06 | 20.0–26.0s | 踏尾腾空举剑 | 中全景 升格慢动作 环绕 | 35mm |
+| 07 | 26.0–30.0s | 剑击逆鳞 定格切黑 | 大特写 渐黑 | 70→92mm |
 
-| 方式 | 原理 | 适合 |
-|------|------|------|
-| 脚本模式 | LLM 写 Python（`bpy` 库）→ `blender --background --python make.py` 无界面执行，设关键帧、相机、材质，输出 mp4 / PNG 序列 | 批量、可复现、无人值守（最常用） |
-| MCP / 插件模式 | Blender 装 MCP 插件（如 blender-mcp），开本地 socket；Claude 通过 MCP 工具实时建模型、设关键帧、截图回传让模型"看" | 交互式、边聊边改 |
-| AI 生成模型 → Blender | 文/图生 3D（Tripo、Meshy、混元3D、TRELLIS 等）出模型，再导入 Blender 做骨骼/关键帧 | 角色、复杂物体 |
-
-注意区分：Sora / 可灵 / 万相 / Veo 这类"AI 视频大模型"是直接生成视频，不经过 Blender。
-
-### 2. 账号 / 费用 / 开源
-
-- **不需要账号**：blender.org 下载即用，可离线运行
-- **免费**：个人、商用均免费
-- **开源**：是，GPL v2+ 许可证，源码公开
-- 可选付费项：Blender Studio 订阅（教程/资产）、第三方 AI 服务（Meshy/Tripo 等有免费额度 + 付费档）
-
-### 3. 本机现状
-
-- 本机未安装 Blender（PATH、Program Files、Local Programs 均未找到）
-- 免费安装：`winget install BlenderFoundation.Blender` 或官网下载
-- 项目现状：已有 hook.stl、half_pipe、half_pipe_slotted、hook_with_box.stl，纯 Python 生成 STL 路线
+**状态与注意**
+- 本机未安装 Blender，脚本仅通过语法检查，尚未实机渲染；审核后先 `--stills` 出 3D 关键帧复核
+- Artifact 在线发布不可用（无 claude.ai 登录），已改为本地 HTML 审核页
+- 宝宝照片 `input/骑士/` 与 `input/红龙/` 未上传云端、未提交到公开仓库
+- 已提交并推送：commit `6306d1b` v20261222-20
