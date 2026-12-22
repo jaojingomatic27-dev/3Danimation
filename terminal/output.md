@@ -58,3 +58,12 @@
 - `00_knight_portrait.png`、`02_knight_face_closeup.png` 用 3 张照片直接生成，面部更贴近照片宝宝
 - 盾徽由狮鹫改为**金色飞马（有翼骏马）**，概念图/文档/审核页/Blender 脚本文本同步更新
 - 审核页：`image/storyboard_v2/review.html`；`image/storyboard_v2/` 已 gitignore（仅本地）
+
+## 2026-12-22 21:05 — 安装 Blender 5.3.1，首次实机渲染 v2 关键帧与预览动画
+
+- `winget install BlenderFoundation.Blender` → `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`（5.3.1）
+- 脚本实机构建：骑士 + 红龙程序化 3D 模型 → `data/knight_red_dragon_v2.blend`
+- 8 张 3D 关键帧静帧：`image/keyframes/v2_shot01_f030.png` … `v2_shot08_f905.png`（拼图 `sheet_v2.jpg`）
+- 预览动画：`video/preview_knight_and_red_dragon_v2.mp4`（640×360，960 帧 40s，约 0.2s/帧）
+- 修复：Blender 5.x 视频输出需 `media_type='VIDEO'`；碎石缩放 bug；灯光/雾/火焰过曝/尘雾球/镜02·03·07·08 相机
+- 实机风格为程序化低模卡通 previz，与概念图写实风格差距大；正式 1280×720 mp4 尚未渲染

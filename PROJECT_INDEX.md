@@ -55,7 +55,9 @@
 | `image/storyboard/web/*.jpg` | 网页用缩略图（8 张） |
 | `image/storyboard/review.html` | 分镜审核页（本地可直接浏览器打开） |
 | `image/storyboard/review_screenshot.png` / `review_mobile.png` | 审核页整页长图 / 移动端首屏截图 |
-| `video/` | 动画输出目录（`knight_and_red_dragon.mp4` 等） |
+| `video/` | 动画输出目录（`preview_knight_and_red_dragon_v2.mp4` 预览；正式 `knight_and_red_dragon_v2.mp4`） |
+| `image/keyframes/` | Blender 3D 关键帧静帧（`v2_shot01_f030.png` … `v2_shot08_f905.png`） |
+| `data/knight_red_dragon_v2.blend` | Blender 5.3.1 生成的 v2 工程（骑士+红龙 3D 模型与动画） |
 | `CLAUDE.md` | 项目专用规则 |
 | `CONTEXT.md` | 建模上下文（续接用摘要） |
 | `PROJECT_LOG.md` | 项目日志 |

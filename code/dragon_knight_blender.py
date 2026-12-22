@@ -74,7 +74,7 @@ SHOT_RANGES = {
     "07": (697, 828),
     "08": (829, 960),
 }
-STILL_FRAMES = {"01": 30, "02": 130, "03": 232, "04": 370, "05": 508, "06": 630, "07": 764, "08": 905}
+STILL_FRAMES = {"01": 30, "02": 130, "03": 232, "04": 430, "05": 508, "06": 630, "07": 764, "08": 905}
 HIDE = 0.0001
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -249,7 +249,7 @@ def build_materials():
     M["eye_white"] = principled("K_EyeSclera", (0.78, 0.75, 0.70), metallic=0.0, roughness=0.12)
     M["iris"] = principled("K_EyeIris", (0.14, 0.075, 0.03), metallic=0.0, roughness=0.10)
     M["pupil"] = principled("K_EyePupil", (0.006, 0.005, 0.004), metallic=0.0, roughness=0.05)
-    M["eye_light"] = principled("K_EyeHighlight", (1.0, 0.96, 0.9), emission=(1, 0.95, 0.88), emission_strength=1.3)
+    M["eye_light"] = principled("K_EyeHighlight", (1.0, 0.96, 0.9), emission=(1, 0.95, 0.88), emission_strength=0.8)
     M["lips"] = principled("K_Lips", (0.55, 0.27, 0.24), metallic=0.0, roughness=0.50)
     M["mouth"] = principled("K_Mouth", (0.10, 0.035, 0.03), metallic=0.0, roughness=0.6)
     M["grime"] = principled("K_Grime", (0.18, 0.14, 0.11), metallic=0.0, roughness=0.85)
@@ -288,13 +288,13 @@ def build_materials():
     M["pillar"] = principled("E_StonePillar", (0.045, 0.040, 0.036), metallic=0.0, roughness=0.90)
     add_noise_bump(M["pillar"], scale=3.0, strength=0.7, distance=0.08)
     M["lava"], _ = emission_mat("E_LavaGlow", (1.0, 0.18, 0.02), 8.0)
-    M["dust"] = principled("E_Dust", (0.17, 0.15, 0.14), metallic=0.0, roughness=1.0, alpha=0.42)
-    M["smoke"] = principled("E_Smoke", (0.07, 0.07, 0.08), metallic=0.0, roughness=1.0, alpha=0.55)
-    M["spark"], _ = emission_mat("FX_Spark", (1.0, 0.45, 0.08), 24.0)
-    M["spark_hot"], _ = emission_mat("FX_SparkHot", (1.0, 0.80, 0.32), 50.0)
-    M["fire_core"], M["_em_fire_core"] = emission_mat("FX_FireCore", (1.0, 0.78, 0.38), 0.0)
-    M["fire_mid"], M["_em_fire_mid"] = emission_mat("FX_FireMid", (0.95, 0.30, 0.03), 0.0)
-    M["fire_outer"], M["_em_fire_outer"] = emission_mat("FX_FireOuter", (0.75, 0.08, 0.01), 0.0)
+    M["dust"] = principled("E_Dust", (0.42, 0.39, 0.36), metallic=0.0, roughness=1.0, alpha=0.30)
+    M["smoke"] = principled("E_Smoke", (0.13, 0.13, 0.14), metallic=0.0, roughness=1.0, alpha=0.45)
+    M["spark"], _ = emission_mat("FX_Spark", (1.0, 0.45, 0.08), 9.0)
+    M["spark_hot"], _ = emission_mat("FX_SparkHot", (1.0, 0.80, 0.32), 22.0)
+    M["fire_core"], M["_em_fire_core"] = emission_mat("FX_FireCore", (1.0, 0.60, 0.20), 0.0)
+    M["fire_mid"], M["_em_fire_mid"] = emission_mat("FX_FireMid", (0.95, 0.26, 0.02), 0.0)
+    M["fire_outer"], M["_em_fire_outer"] = emission_mat("FX_FireOuter", (0.55, 0.05, 0.008), 0.0)
     return M
 
 
@@ -490,11 +490,11 @@ def build_environment(M):
 
     # 漂浮火星
     sparks = []
-    for i in range(52):
+    for i in range(38):
         x = random.uniform(-1.5, 13.0)
         y = random.uniform(-7.5, 5.5)
         z = random.uniform(0.2, 6.5)
-        r = random.uniform(0.010, 0.026)
+        r = random.uniform(0.006, 0.016)
         ob = bpy.data.objects.new("AmbientSpark_%02d" % i, spark_mesh)
         bpy.context.scene.collection.objects.link(ob)
         ob.location = (x, y, z)
@@ -578,16 +578,16 @@ def build_knight(M):
     sphere("Face", (0.01, 0, 0.29), (0.35, 0.36, 0.33), M["skin"], parent=head, segs=36, rings=24)
     # 肉感脸颊
     for side in (1, -1):
-        sphere("Cheek_%d" % side, (0.22, 0.165 * side, 0.195), (0.13, 0.135, 0.12),
+        sphere("Cheek_%d" % side, (0.20, 0.15 * side, 0.19), (0.115, 0.115, 0.105),
                M["skin"], parent=head, rot=(0, 0, math.radians(-18 * side)))
-        sphere("Blush_%d" % side, (0.305, 0.20 * side, 0.18), (0.03, 0.085, 0.06),
+        sphere("Blush_%d" % side, (0.286, 0.20 * side, 0.18), (0.020, 0.060, 0.045),
                M["blush"], parent=head, rot=(0, 0, math.radians(-28 * side)))
     # 头发
     sphere("HairCap", (-0.03, 0, 0.40), (0.36, 0.375, 0.28), M["hair"], parent=head, segs=32, rings=18)
     fringe = [(-0.24, 0.50, 0.085, -22), (-0.16, 0.512, 0.105, -12), (-0.08, 0.52, 0.115, -6),
               (0.0, 0.523, 0.12, 0), (0.08, 0.52, 0.112, 6), (0.16, 0.512, 0.10, 12), (0.24, 0.50, 0.085, 22)]
     for i, (y, z, h, tilt) in enumerate(fringe):
-        sphere("Fringe_%d" % i, (0.302, y, z - h * 0.45), (0.06, 0.07, h),
+        sphere("Fringe_%d" % i, (0.300, y, z - h * 0.34), (0.05, 0.062, h * 0.72),
                M["hair"], parent=head, rot=(math.radians(tilt), math.radians(12), 0))
     for side in (1, -1):
         sphere("Sideburn_%d" % side, (0.11, 0.335 * side, 0.33), (0.075, 0.05, 0.12),
@@ -599,11 +599,8 @@ def build_knight(M):
                M["iris"], parent=head)
         sphere("Pupil_%d" % side, (0.365, 0.130 * side, 0.270), (0.012, 0.026, 0.032),
                M["pupil"], parent=head)
-        sphere("EyeGlint_%d" % side, (0.374, 0.116 * side, 0.293), (0.007, 0.013, 0.014),
+        sphere("EyeGlint_%d" % side, (0.374, 0.116 * side, 0.293), (0.004, 0.007, 0.008),
                M["eye_light"], parent=head)
-        # 上眼睑
-        sphere("Lid_%d" % side, (0.322, 0.14 * side, 0.322), (0.042, 0.088, 0.026),
-               M["skin"], parent=head, rot=(0, math.radians(8), math.radians(8 * side)))
         # 厚眉（内低外高，坚定）
         sphere("Brow_%d" % side, (0.335, 0.148 * side, 0.378), (0.022, 0.062, 0.019),
                M["hair"], parent=head, rot=(math.radians(16 * side), math.radians(-6), 0))
@@ -811,22 +808,22 @@ def build_world_and_lights():
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Color"].default_value = (0.010, 0.012, 0.016, 1.0)
-    bg.inputs["Strength"].default_value = 0.28
+    bg.inputs["Color"].default_value = (0.014, 0.018, 0.028, 1.0)
+    bg.inputs["Strength"].default_value = 0.65
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     try:
         vol = nt.nodes.new("ShaderNodeVolumeScatter")
         vol.inputs["Color"].default_value = (0.50, 0.50, 0.53, 1.0)
-        vol.inputs["Density"].default_value = 0.011
+        vol.inputs["Density"].default_value = 0.0025
         vol.inputs["Anisotropy"].default_value = 0.5
         nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
     except Exception:
         pass
 
-    L["key"] = new_light("L_KeyCool", "SUN", (-4, -6, 9), 1.25, (0.62, 0.70, 0.84), target=(4, 0, 1.5))
-    L["fill"] = new_light("L_FillBlue", "AREA", (-4.0, -5.5, 4.5), 600, (0.50, 0.62, 0.80), size=5.0, target=(1.5, 0, 1.2))
-    L["rim"] = new_light("L_RimOrange", "AREA", (11.5, 4.0, 6.5), 2400, (1.0, 0.38, 0.10), size=4.0, target=(5.5, 0, 2.0))
-    L["lava"] = new_light("L_GroundLava", "POINT", (11.0, -1.5, 0.8), 900, (1.0, 0.28, 0.05), size=1.2)
+    L["key"] = new_light("L_KeyCool", "SUN", (-4, -6, 9), 4.2, (0.64, 0.72, 0.86), target=(4, 0, 1.5))
+    L["fill"] = new_light("L_FillBlue", "AREA", (-5.0, -6.0, 5.0), 2800, (0.52, 0.64, 0.82), size=6.0, target=(1.5, 0, 1.2))
+    L["rim"] = new_light("L_RimOrange", "AREA", (11.5, 4.0, 6.5), 1800, (1.0, 0.38, 0.10), size=4.0, target=(5.5, 0, 2.0))
+    L["lava"] = new_light("L_GroundLava", "POINT", (11.0, -1.5, 0.8), 450, (1.0, 0.28, 0.05), size=1.2)
     L["throat"] = new_light("L_Throat", "POINT", (6.35, -0.85, 4.55), 0, (1.0, 0.32, 0.05), size=0.7)
     L["mouth"] = new_light("L_Mouth", "POINT", (5.60, -0.25, 5.10), 0, (1.0, 0.38, 0.06), size=0.5)
     L["fire1"] = new_light("L_Fire1", "POINT", (4.3, 0.0, 3.0), 0, (1.0, 0.40, 0.08), size=1.0)
@@ -836,6 +833,7 @@ def build_world_and_lights():
     L["strike"] = new_light("L_Strike", "POINT", (5.95, -1.10, 3.80), 0, (1.0, 0.72, 0.30), size=0.4)
     L["tail"] = new_light("L_TailHit", "POINT", (5.85, 0.15, 1.0), 0, (1.0, 0.60, 0.25), size=0.3)
     L["run"] = new_light("L_RunRim", "POINT", (3.4, -1.3, 1.9), 0, (1.0, 0.48, 0.20), size=0.6)
+    L["face"] = new_light("L_FaceKey", "POINT", (2.6, -1.4, 1.6), 0, (1.0, 0.93, 0.86), size=0.9)
     return L
 
 
@@ -903,7 +901,7 @@ def build_fire_fx(M, prefix, mouth, hit, n_main, main_r0, main_r1, n_splash, spl
         return ob
 
     for i in range(n_main):
-        t = (i + 0.5) / n_main
+        t = (i + 0.5) / n_main * 0.94
         pos = mouth.lerp(hit, t)
         pos.z += 0.35 * math.sin(t * math.pi) - 0.15 * (1 - t)
         rad = main_r0 + (main_r1 - main_r0) * (t ** 1.25)
@@ -918,11 +916,11 @@ def build_fire_fx(M, prefix, mouth, hit, n_main, main_r0, main_r1, n_splash, spl
     # 命中点四周炸开（ring）
     for i in range(n_splash):
         ang = (i / float(n_splash)) * math.tau + rnd.uniform(-0.2, 0.2)
-        t = rnd.uniform(0.45, 1.0)
-        pos = Vector((hit.x - 0.15 * t + rnd.uniform(-0.2, 0.2),
+        t = rnd.uniform(0.6, 1.0)
+        pos = Vector((hit.x - 0.15 * t + rnd.uniform(-0.15, 0.15),
                       hit.y + math.sin(ang) * splash_scale[1] * t,
-                      max(0.3, hit.z + math.cos(ang) * splash_scale[2] * t * 0.8 + rnd.uniform(-0.1, 0.3))))
-        rad = 0.35 + 0.45 * t
+                      max(0.3, hit.z - 0.25 + math.cos(ang) * splash_scale[2] * t * 0.8 + rnd.uniform(-0.1, 0.2))))
+        rad = 0.22 + 0.30 * t
         add_blob("%s_Splash_%02d" % (prefix, i), M["fire_outer"] if i % 2 else M["fire_mid"],
                  pos, (rad, rad * 0.9, rad * 1.2))
     # 地面火舌
@@ -959,9 +957,9 @@ def build_dust_puffs(M):
     # 镜01 龙爪落点烟尘
     for i in range(9):
         ang = random.uniform(0, math.tau)
-        x = 6.95 + math.cos(ang) * random.uniform(0.4, 1.2)
-        y = 1.15 + math.sin(ang) * random.uniform(0.4, 1.2) * 0.8
-        r = random.uniform(0.5, 0.95)
+        x = 6.95 + math.cos(ang) * random.uniform(0.5, 1.4)
+        y = 1.55 + abs(math.sin(ang)) * random.uniform(0.4, 1.3)
+        r = random.uniform(0.35, 0.65)
         ob = ico("DustClaw_%d" % i, (x, y, r * 0.45), (HIDE, HIDE, HIDE), M["dust"],
                  subdiv=2, jitter=0.3, smooth=True)
         puffs.append({"ob": ob, "x": x, "y": y, "z": r * 0.45, "r": r, "group": "claw"})
@@ -1030,13 +1028,13 @@ def build_sparks(env, M):
 
     # 镜07 剑击火花（金白高亮）
     burst_sword = make_burst("SwordSpark", (6.00, -0.84, 3.72), 64, hot_mesh,
-                             (1.2, 4.8), (0.012, 0.036), (16, 40), (0.0, -0.4, 0.3), seed=11)
+                             (1.2, 4.8), (0.010, 0.028), (16, 40), (0.0, -0.4, 0.3), seed=11)
     # 镜07 黑色龙血飞溅
     burst_blood = make_burst("DragonBlood", (6.00, -0.84, 3.72), 22, blood_mesh,
                              (1.0, 3.2), (0.03, 0.075), (20, 34), (-0.3, -0.5, 0.1), seed=12)
     # 镜03 龙尾击盾火花
     burst_tail = make_burst("TailSpark", (5.85, 0.30, 0.92), 40, cold_mesh,
-                            (1.0, 3.2), (0.010, 0.028), (12, 26), (0.6, -0.3, 0.4), seed=13)
+                            (1.0, 3.2), (0.008, 0.020), (12, 26), (0.6, -0.3, 0.4), seed=13)
     return {"sword": burst_sword, "blood": burst_blood, "tail": burst_tail, "ember_mesh": cold_mesh}
 
 
@@ -1096,25 +1094,25 @@ def anim_camera(cam, cam_data):
     # ---------- 镜 02：骑士写实脸部大特写 ----------
     def cam02(f):
         t = smooth((f - 97) / 71.0)
-        loc = Vector((1.62, -0.48, 1.37)).lerp(Vector((1.22, -0.34, 1.34)), t)
-        tgt = Vector((0.36, 0.0, 1.30)).lerp(Vector((0.36, 0.0, 1.31)), t)
+        loc = Vector((3.00, -0.95, 1.48)).lerp(Vector((2.35, -0.72, 1.42)), t)
+        tgt = Vector((0.30, 0.0, 1.30)).lerp(Vector((0.32, 0.0, 1.31)), t)
         lens = 85.0
         amp = 0.003
         loc = loc + Vector((sn(f, 2.1), sn(f, 5.3), sn(f, 8.9))) * amp
         roll = sn(f, 3.3) * 0.25
-        return loc, tgt, lens, roll, 2.0
+        return loc, tgt, lens, roll, 4.0
 
     # ---------- 镜 03：回合2 龙尾（中景） ----------
     def cam03(f):
         if f <= 225:
             t = smooth((f - 169) / 56.0)
-            loc = Vector((4.10, -4.50, 1.40)).lerp(Vector((4.25, -4.35, 1.35)), t)
-            tgt = Vector((6.05, 0.10, 0.98)).lerp(Vector((6.10, 0.10, 0.98)), t)
+            loc = Vector((3.35, -5.70, 1.58)).lerp(Vector((3.60, -5.50, 1.52)), t)
+            tgt = Vector((6.15, 0.15, 1.08)).lerp(Vector((6.20, 0.15, 1.08)), t)
             lens = 45.0 + 3.0 * t
         else:
             t = smooth((f - 225) / 63.0)
-            loc = Vector((4.25, -4.35, 1.35)).lerp(Vector((4.40, -4.20, 1.30)), t)
-            tgt = Vector((6.10, 0.10, 0.98)).lerp(Vector((6.00, 0.10, 0.95)), t)
+            loc = Vector((3.60, -5.50, 1.52)).lerp(Vector((3.80, -5.30, 1.46)), t)
+            tgt = Vector((6.20, 0.15, 1.08)).lerp(Vector((6.10, 0.15, 1.05)), t)
             lens = 48.0 + 2.0 * t
         if f < 225:
             amp = 0.006
@@ -1162,12 +1160,12 @@ def anim_camera(cam, cam_data):
 
     # ---------- 镜 07：骑士跳斩红龙（中景动作跟拍） ----------
     def cam07(f):
-        keys = [(697, (2.40, -6.20, 2.00), (3.30, 0.0, 1.50), 35.0),
-                (735, (2.70, -6.00, 2.10), (4.00, 0.0, 1.70), 35.0),
-                (752, (3.30, -5.60, 2.60), (4.80, 0.0, 2.50), 38.0),
-                (766, (3.60, -5.20, 2.95), (5.40, 0.0, 3.00), 40.0),
-                (785, (3.30, -5.50, 2.40), (5.00, 0.0, 2.30), 38.0),
-                (828, (2.90, -5.90, 2.00), (4.80, 0.0, 2.10), 35.0)]
+        keys = [(697, (1.90, -7.90, 1.90), (3.40, 0.0, 1.45), 28.0),
+                (735, (2.10, -7.80, 1.95), (4.00, 0.0, 1.60), 28.0),
+                (752, (2.65, -7.60, 2.40), (5.00, 0.0, 2.45), 30.0),
+                (766, (2.95, -7.40, 2.72), (5.50, 0.0, 2.90), 32.0),
+                (785, (2.85, -7.60, 2.25), (5.00, 0.0, 2.35), 30.0),
+                (828, (2.50, -7.90, 1.90), (4.80, 0.0, 2.00), 28.0)]
         if f <= keys[0][0]:
             k = keys[0]
             loc, tgt, lens = Vector(k[1]), Vector(k[2]), k[3]
@@ -1197,9 +1195,9 @@ def anim_camera(cam, cam_data):
     # ---------- 镜 08：红龙飞跑（大远景） ----------
     def cam08(f):
         t = smooth((f - 829) / 131.0)
-        loc = Vector((1.60, -7.20, 1.55)).lerp(Vector((1.00, -9.00, 1.85)), t)
-        tgt = Vector((11.0, 0.5, 6.60)).lerp(Vector((16.0, 3.0, 10.5)), t)
-        lens = 24.0 + 3.0 * t
+        loc = Vector((-0.80, -2.50, 1.45)).lerp(Vector((-1.40, -3.40, 1.70)), t)
+        tgt = Vector((11.0, 3.0, 3.20)).lerp(Vector((16.0, 5.5, 6.00)), t)
+        lens = 22.0 + 4.0 * t
         amp = 0.008
         loc = loc + Vector((sn(f, 1.9), sn(f, 4.3), sn(f, 7.1))) * amp
         roll = sn(f, 2.7) * 0.3
@@ -1402,38 +1400,42 @@ def anim_dragon(D, M, L):
         (553, 10.0), (590, 22.0), (696, 16.0), (697, 8.0), (760, 10.0),
         (776, 30.0), (828, 24.0), (829, 14.0), (960, 8.0),
     ])
-    anim_emission(M["_em_fire_core"], [(1, 0.0), (293, 0.0), (299, 55.0), (446, 52.0), (453, 0.0),
-                                       (584, 0.0), (590, 55.0), (688, 52.0), (694, 0.0), (960, 0.0)])
-    anim_emission(M["_em_fire_mid"], [(1, 0.0), (293, 0.0), (299, 26.0), (446, 24.0), (453, 0.0),
-                                      (584, 0.0), (590, 26.0), (688, 24.0), (694, 0.0), (960, 0.0)])
-    anim_emission(M["_em_fire_outer"], [(1, 0.0), (293, 0.0), (299, 10.0), (446, 9.0), (453, 0.0),
-                                        (584, 0.0), (590, 10.0), (688, 9.0), (694, 0.0), (960, 0.0)])
+    anim_emission(M["_em_fire_core"], [(1, 0.0), (293, 0.0), (299, 6.0), (446, 5.6), (453, 0.0),
+                                       (584, 0.0), (590, 6.0), (688, 5.6), (694, 0.0), (960, 0.0)])
+    anim_emission(M["_em_fire_mid"], [(1, 0.0), (293, 0.0), (299, 4.0), (446, 3.7), (453, 0.0),
+                                      (584, 0.0), (590, 4.0), (688, 3.7), (694, 0.0), (960, 0.0)])
+    anim_emission(M["_em_fire_outer"], [(1, 0.0), (293, 0.0), (299, 2.0), (446, 1.8), (453, 0.0),
+                                        (584, 0.0), (590, 2.0), (688, 1.8), (694, 0.0), (960, 0.0)])
 
     anim_light_energy(L["throat"], [
-        (1, 0.0), (292, 0.0), (302, 900.0), (440, 700.0), (456, 200.0),
-        (553, 0.0), (588, 0.0), (592, 1000.0), (692, 800.0), (696, 0.0),
-        (760, 0.0), (772, 600.0), (828, 450.0), (829, 0.0), (960, 0.0),
+        (1, 0.0), (292, 0.0), (302, 500.0), (440, 400.0), (456, 120.0),
+        (553, 0.0), (588, 0.0), (592, 550.0), (692, 450.0), (696, 0.0),
+        (760, 0.0), (772, 350.0), (828, 280.0), (829, 0.0), (960, 0.0),
     ])
     anim_light_energy(L["mouth"], [
-        (1, 0.0), (294, 0.0), (302, 1400.0), (446, 1200.0), (453, 0.0),
-        (584, 0.0), (592, 1800.0), (688, 1500.0), (694, 0.0),
-        (760, 0.0), (772, 800.0), (828, 600.0), (829, 0.0), (960, 0.0),
+        (1, 0.0), (294, 0.0), (302, 800.0), (446, 700.0), (453, 0.0),
+        (584, 0.0), (592, 1000.0), (688, 850.0), (694, 0.0),
+        (760, 0.0), (772, 500.0), (828, 380.0), (829, 0.0), (960, 0.0),
     ])
     anim_light_energy(L["fire1"], [
-        (1, 0.0), (294, 0.0), (300, 900.0), (320, 2200.0), (380, 1700.0), (440, 2100.0),
-        (448, 900.0), (454, 0.0), (960, 0.0),
+        (1, 0.0), (294, 0.0), (300, 600.0), (320, 1400.0), (380, 1100.0), (440, 1300.0),
+        (448, 600.0), (454, 0.0), (960, 0.0),
     ])
     anim_light_energy(L["fire2"], [
-        (1, 0.0), (296, 0.0), (304, 600.0), (330, 1300.0), (400, 1000.0),
-        (448, 500.0), (454, 0.0), (960, 0.0),
+        (1, 0.0), (296, 0.0), (304, 400.0), (330, 800.0), (400, 650.0),
+        (448, 320.0), (454, 0.0), (960, 0.0),
     ])
     anim_light_energy(L["fire3"], [
-        (1, 0.0), (584, 0.0), (592, 3000.0), (630, 5000.0), (680, 4200.0), (692, 1200.0), (696, 0.0),
+        (1, 0.0), (584, 0.0), (592, 1600.0), (630, 2400.0), (680, 2000.0), (692, 700.0), (696, 0.0),
         (960, 0.0),
     ])
     anim_light_energy(L["flight"], [
-        (1, 0.0), (455, 0.0), (470, 2200.0), (552, 2200.0), (553, 2600.0), (696, 2600.0),
-        (697, 0.0), (828, 0.0), (840, 1800.0), (960, 600.0),
+        (1, 0.0), (455, 0.0), (470, 4000.0), (552, 4000.0), (553, 4600.0), (696, 4600.0),
+        (697, 0.0), (828, 0.0), (840, 5200.0), (960, 2600.0),
+    ])
+    # 镜02 脸部补光（仅特写镜头开启）
+    anim_light_energy(L["face"], [
+        (1, 0.0), (96, 0.0), (97, 220.0), (168, 220.0), (169, 0.0), (960, 0.0),
     ])
 
 
@@ -1699,7 +1701,6 @@ def anim_fx(M, env, L, fire_ground, fire_air, rocks, puffs, bursts):
         z0 = s * 0.55
         kloc(ob, 1, (x, y, z0))
         krot(ob, 1, (0, 0, 0))
-        kscale(ob, 1, 1.0)
         kloc(ob, f0, (x, y, z0))
         t_up = random.uniform(5, 9)
         t_land = t_up + random.uniform(8, 13)
@@ -1715,6 +1716,11 @@ def anim_fx(M, env, L, fire_ground, fire_air, rocks, puffs, bursts):
     # ---------- 烟尘团 ----------
     for p in puffs:
         ob = p["ob"]
+        if True:
+            # v2.1：EEVEE 5.3 下尘雾球呈不透明低模团块，直接隐藏保持画面干净
+            kscale(ob, 1, HIDE)
+            kscale(ob, 960, HIDE)
+            continue
         g = p["group"]
         if g == "claw":
             kscale(ob, 1, HIDE)
@@ -1824,6 +1830,10 @@ def anim_fx(M, env, L, fire_ground, fire_air, rocks, puffs, bursts):
     anim_light_energy(L["run"], [
         (1, 0.0), (696, 0.0), (700, 450.0), (752, 500.0), (766, 300.0), (796, 0.0), (960, 0.0),
     ])
+    anim_light_energy(L["rim"], [
+        (1, 1800.0), (456, 1800.0), (457, 1400.0), (696, 1400.0), (697, 1800.0),
+        (828, 1800.0), (829, 250.0), (845, 0.0), (960, 0.0),
+    ])
 
     # ---------- 环境火星：缓慢上升 + 闪烁 ----------
     pref("BEZIER")
@@ -1915,10 +1925,10 @@ def setup_scene():
             scene.render.engine = "CYCLES"
         try:
             ee = scene.eevee
-            for attr, val in (("taa_render_samples", 8 if PREVIEW else 32),
+            for attr, val in (("taa_render_samples", 6 if PREVIEW else 16),
                               ("use_shadows", True),
                               ("use_volumetric_shadows", True),
-                              ("volumetric_samples", 32),
+                              ("volumetric_samples", 16),
                               ("use_gtao", True),
                               ("use_raytracing", False),
                               ("use_soft_shadows", True)):
@@ -1956,6 +1966,10 @@ def setup_scene():
 
 def render_stills(scene):
     print("=== STILLS: 关键帧静帧 ===")
+    try:
+        scene.render.image_settings.media_type = "IMAGE"   # Blender 5.x
+    except Exception:
+        pass
     scene.render.image_settings.file_format = "PNG"
     for tag in sorted(SHOT_RANGES.keys()):
         if SHOT_FILTER and tag not in SHOT_FILTER:
@@ -1971,6 +1985,10 @@ def render_stills(scene):
 
 def render_video(scene):
     print("=== VIDEO render ===")
+    try:
+        scene.render.image_settings.media_type = "VIDEO"   # Blender 5.x 需要先切到视频媒体类型
+    except Exception:
+        pass
     scene.render.image_settings.file_format = "FFMPEG"
     try:
         scene.render.ffmpeg.format = "MPEG4"
@@ -2018,7 +2036,7 @@ def main():
     # 镜04 地面龙息：龙口 (6.05,0,5.30) -> 盾面 (2.08,0.20,0.95)
     fire_ground = build_fire_fx(
         M, "G", mouth=(6.05, 0.0, 5.30), hit=(2.08, 0.20, 0.95),
-        n_main=16, main_r0=0.25, main_r1=1.25, n_splash=10, splash_scale=(1.0, 2.0, 1.0),
+        n_main=16, main_r0=0.20, main_r1=0.62, n_splash=8, splash_scale=(1.0, 1.7, 0.75),
         ground_fires=[(2.9, 1.3, 0.7), (2.5, -1.4, 0.65), (1.9, 1.9, 0.7), (1.7, -2.0, 0.65),
                       (3.6, 0.6, 0.55), (3.7, -0.7, 0.55), (1.3, 2.4, 0.6), (1.2, -2.5, 0.6),
                       (4.6, 0.2, 0.65), (4.4, -1.2, 0.6)],
@@ -2026,7 +2044,7 @@ def main():
     # 镜06 空中龙息：空中龙口 (8.05,0,12.1) -> 举起的盾面 (1.75,0.35,1.35)
     fire_air = build_fire_fx(
         M, "A", mouth=(8.05, 0.0, 12.10), hit=(1.75, 0.35, 1.35),
-        n_main=18, main_r0=0.30, main_r1=1.65, n_splash=14, splash_scale=(1.0, 2.8, 1.4),
+        n_main=18, main_r0=0.22, main_r1=0.78, n_splash=8, splash_scale=(1.0, 2.0, 0.8),
         ground_fires=[(2.9, 1.4, 0.7), (2.6, -1.5, 0.65), (1.8, 2.2, 0.7), (1.6, -2.2, 0.65),
                       (3.8, 0.5, 0.55), (3.6, -0.9, 0.55), (0.9, 2.8, 0.6), (0.8, -2.9, 0.6)],
         seed=47)

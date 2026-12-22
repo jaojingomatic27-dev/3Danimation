@@ -61,4 +61,9 @@
   - 共上传 3 张宝宝照片（正面 111237 / 3/4 侧脸 111229 / 抬头 111240；qwen-image-3.0 每次最多 3 张参考图，4 张会报 HTTP 400 InvalidParameter）
   - `00_knight_turnaround.png` 定妆三视图（正/侧/背，灰棚）→ 镜 01、03–08 全部 `bl image edit --image turnaround` 生成，脸、盔甲、飞马盾徽一致；`00_knight_portrait.png`、`02_knight_face_closeup.png` 用 3 张照片直接生成
   - 脚本 `code/dragon_knight_blender.py` 内注释/文本已把“狮鹫”改为“飞马”（盾徽几何仍为简化金饰，如需更像飞马可在 Blender 里再雕）
-- 状态：**等待用户审核 v2 分镜（已含定妆三视图版概念图）**
+- 状态更新（21:05）：**已安装 Blender 5.3.1 并实机运行**
+  - Blender 路径 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`（5.3.1）；`winget install BlenderFoundation.Blender`
+  - 实机产出：`data/knight_red_dragon_v2.blend`（骑士+红龙程序化 3D 模型与动画）、`image/keyframes/v2_shot*.png`（8 张 3D 静帧）、`video/preview_knight_and_red_dragon_v2.mp4`（640×360 预览 40s）
+  - Blender 5.x 视频输出需 `image_settings.media_type='VIDEO'` 再设 `file_format='FFMPEG'`（已修入脚本）
+  - 实机 3D 为程序化低模卡通 previz（大头 Q 版骑士、圆胖红龙、球链火焰/尾巴），与概念图写实风格差距大；写实 3D 需外部高精度模型/贴图
+  - 正式 1280×720 成片命令：`blender --background --python code\dragon_knight_blender.py` → `video/knight_and_red_dragon_v2.mp4`（未运行，约 0.2s/帧@640×360 预览，正式更慢）
